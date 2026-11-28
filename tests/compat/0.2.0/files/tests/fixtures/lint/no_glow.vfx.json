@@ -1,0 +1,37 @@
+{
+ "comment": "Lint fixture for runtime/lint.gd: the validator prints exactly one WARNING for this spec, and it starts with the text that follows \"expect lint\" at the end (\"none\": no WARNING). expect lint: Color: nothing gets brighter than glow.threshold (1)",
+ "space": "3d",
+ "duration": 0.5,
+ "layers": [
+  {
+   "type": "sprite",
+   "id": "a",
+   "start": 0,
+   "life": 0.3,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "color": "$primary",
+    "emission": 1
+   }
+  },
+  {
+   "type": "burst",
+   "id": "b",
+   "start": 0.05,
+   "count": 10,
+   "emission": 1,
+   "color": "$secondary"
+  }
+ ]
+}

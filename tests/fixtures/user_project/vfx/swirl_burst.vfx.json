@@ -1,0 +1,61 @@
+{
+  "format": "maneki-vfx/0",
+  "name": "swirl_burst",
+  "space": "2d",
+  "duration": 0.9,
+  "palette": { "core": "#ffffff", "primary": "#b48cff", "secondary": "#5a2bd6", "accent": "#ffd6ff", "dark": "#12062a" },
+  "glow": { "intensity": 1.0, "bloom": 0.08, "threshold": 1.0 },
+  "preview": { "extent": 240 },
+  "layers": [
+    {
+      "id": "vortex",
+      "type": "sprite",
+      "start": 0.0,
+      "life": 0.85,
+      "size": { "curve": [[0, 120], [0.25, 380], [1, 440]], "ease": "out" },
+      "rotation": { "curve": [[0, 0], [1, -90]] },
+      "material": {
+        "nodes": [
+          { "id": "sw", "op": "swirl", "twist": { "curve": [[0, 0], [0.4, 420], [1, 600]], "ease": "out" }, "radius": 0.5 },
+          { "id": "cl", "op": "texture", "texture": "clouds", "uv": "sw" },
+          { "id": "disc", "op": "shape", "shape": "circle", "radius": 0.92, "softness": 0.35 },
+          { "id": "body", "op": "math", "fn": "multiply", "a": "cl", "b": "disc" },
+          { "id": "cut", "op": "erode", "in": "body", "amount": { "curve": [[0, 0.55], [0.3, 0.15], [1, 1.0]] }, "softness": 0.12 },
+          { "id": "ramp", "op": "gradient_map", "in": "body", "gradient": [[0, "$secondary"], [0.55, "$primary"], [1, "$core"]] }
+        ],
+        "color": "ramp",
+        "alpha": "cut",
+        "emission": { "curve": [[0, 2.4], [0.3, 1.8], [1, 1.2]] }
+      }
+    },
+    {
+      "id": "core",
+      "type": "sprite",
+      "start": 0.12,
+      "life": 0.3,
+      "size": { "curve": [[0, 60], [1, 220]], "ease": "expo_out" },
+      "opacity": { "curve": [[0, 1], [1, 0]] },
+      "material": {
+        "nodes": [ { "id": "g", "op": "shape", "shape": "glow", "radius": 1.0, "thickness": 0.6 } ],
+        "color": "$accent",
+        "emission": 1.6
+      }
+    },
+    {
+      "id": "sparks",
+      "type": "burst",
+      "start": 0.15,
+      "count": 36,
+      "speed": [500, 900],
+      "drag": 5,
+      "lifetime": [0.3, 0.6],
+      "size": [6, 12],
+      "stretch": 0.03,
+      "shape": "spark",
+      "emit_shape": "ring",
+      "emit_size": [60, 0, 0],
+      "radial": 1,
+      "color": [[0, "$core"], [0.4, "$primary"], [1, "$secondary"]]
+    }
+  ]
+}

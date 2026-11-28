@@ -1,0 +1,59 @@
+{
+ "comment": "Lint fixture for runtime/lint.gd: the validator prints exactly one WARNING for this spec, and it starts with the text that follows \"expect lint\" at the end (\"none\": no WARNING). expect lint: Alpha: layers[0] (\"body\") has material.alpha \"ramp\", a node that outputs a color",
+ "space": "3d",
+ "duration": 0.5,
+ "layers": [
+  {
+   "type": "sprite",
+   "id": "body",
+   "start": 0,
+   "life": 0.3,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "shaped",
+      "op": "shape",
+      "shape": "glow"
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "shaped",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        1,
+        "$core"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "ramp",
+    "emission": 3
+   }
+  },
+  {
+   "type": "burst",
+   "id": "sparks",
+   "start": 0.05,
+   "count": 10,
+   "emission": 3
+  }
+ ]
+}

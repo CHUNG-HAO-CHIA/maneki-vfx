@@ -1,0 +1,315 @@
+{
+  "format": "maneki-vfx/0",
+  "name": "style_probe_3d",
+  "comment": "One layer for each role, with a shake and a hit-stop, so that a style's every rule, pass and scale shows in what it builds. The compatibility corpus applies each built-in style to it.",
+  "space": "3d",
+  "duration": 1.0,
+  "preview": {
+    "extent": 2.0
+  },
+  "layers": [
+    {
+      "id": "core",
+      "type": "sprite",
+      "role": "core",
+      "life": 0.3,
+      "size": 0.8,
+      "opacity": {
+        "curve": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ]
+      },
+      "material": {
+        "nodes": [
+          {
+            "id": "dot",
+            "op": "shape",
+            "shape": "circle",
+            "radius": 0.5,
+            "softness": 0.6
+          }
+        ],
+        "alpha": "dot",
+        "color": "$core",
+        "emission": 4.0
+      }
+    },
+    {
+      "id": "glow",
+      "type": "sprite",
+      "role": "glow",
+      "life": 0.6,
+      "size": 1.6,
+      "scale": {
+        "curve": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            1.0,
+            1.2
+          ]
+        ],
+        "ease": "out"
+      },
+      "material": {
+        "nodes": [
+          {
+            "id": "disc",
+            "op": "shape",
+            "shape": "circle",
+            "radius": 0.5,
+            "softness": 0.9
+          }
+        ],
+        "alpha": "disc",
+        "color": "$primary",
+        "emission": 2.0
+      }
+    },
+    {
+      "id": "sparks",
+      "type": "burst",
+      "role": "sparks",
+      "count": 20.0,
+      "seed": 2.0,
+      "speed": [
+        3.0,
+        5.0
+      ],
+      "lifetime": [
+        0.3,
+        0.5
+      ],
+      "gravity": -6.0,
+      "orient": "velocity",
+      "stretch": 0.03,
+      "shape": "spark"
+    },
+    {
+      "id": "smoke",
+      "type": "burst",
+      "role": "smoke",
+      "start": 0.05,
+      "count": 8.0,
+      "seed": 3.0,
+      "speed": [
+        0.3,
+        0.8
+      ],
+      "lifetime": [
+        0.5,
+        0.7
+      ],
+      "size": [
+        0.4,
+        0.7
+      ],
+      "shape": "smoke",
+      "blend": "mix",
+      "color": "#5a5a66"
+    },
+    {
+      "id": "debris",
+      "type": "burst",
+      "role": "debris",
+      "count": 6.0,
+      "seed": 4.0,
+      "speed": [
+        2.0,
+        3.0
+      ],
+      "lifetime": [
+        0.5,
+        0.6
+      ],
+      "gravity": -9.8,
+      "mesh": {
+        "shape": "sphere"
+      },
+      "size": [
+        0.05,
+        0.08
+      ],
+      "orient": "tumble",
+      "spin": [
+        200.0,
+        400.0
+      ],
+      "blend": "mix",
+      "color": "#8a6a4a"
+    },
+    {
+      "id": "flash",
+      "type": "screen_flash",
+      "role": "flash",
+      "start": 0.12,
+      "life": 0.12,
+      "amount": {
+        "curve": [
+          [
+            0.0,
+            0.6
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "light",
+      "type": "light",
+      "role": "light",
+      "life": 0.7,
+      "energy": {
+        "curve": [
+          [
+            0.0,
+            3.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ]
+      },
+      "range": 3.0
+    },
+    {
+      "id": "trail",
+      "type": "trail",
+      "role": "trail",
+      "life": 0.6,
+      "path": {
+        "type": "arc",
+        "radius": 1.0,
+        "from": -90.0,
+        "to": 90.0,
+        "axis": "x"
+      },
+      "length": 0.3,
+      "width": 0.2,
+      "material": {
+        "color": "$primary",
+        "emission": 2.0
+      }
+    },
+    {
+      "id": "warp",
+      "type": "distortion",
+      "role": "distortion",
+      "life": 0.6,
+      "size": 2.0,
+      "amount": 0.04,
+      "material": {
+        "nodes": [
+          {
+            "id": "ring",
+            "op": "shape",
+            "shape": "ring",
+            "radius": 0.4,
+            "thickness": 0.1
+          }
+        ],
+        "alpha": "ring"
+      }
+    },
+    {
+      "id": "scorch",
+      "type": "decal",
+      "role": "ground",
+      "life": 1.0,
+      "size": [
+        2.0,
+        1.0,
+        2.0
+      ],
+      "position": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "material": {
+        "nodes": [
+          {
+            "id": "spot",
+            "op": "shape",
+            "shape": "circle",
+            "radius": 0.5,
+            "softness": 0.5
+          }
+        ],
+        "alpha": "spot",
+        "color": "#1a1410",
+        "blend": "mix"
+      }
+    },
+    {
+      "id": "motes",
+      "type": "burst",
+      "role": "ambient",
+      "life": 0.2,
+      "rate": 20.0,
+      "seed": 6.0,
+      "speed": [
+        0.1,
+        0.3
+      ],
+      "lifetime": [
+        0.6,
+        0.8
+      ],
+      "emit_shape": "sphere",
+      "emit_size": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "bolt",
+      "type": "beam",
+      "role": "core",
+      "life": 0.3,
+      "from": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        1.0,
+        0.5,
+        0.0
+      ],
+      "shape": "jagged",
+      "width": 0.08,
+      "material": {
+        "color": "$core",
+        "emission": 3.0
+      }
+    }
+  ],
+  "events": [
+    {
+      "type": "shake",
+      "at": 0.0,
+      "amplitude": 0.3,
+      "duration": 0.35
+    },
+    {
+      "type": "hit_stop",
+      "at": 0.05,
+      "duration": 0.05
+    }
+  ]
+}

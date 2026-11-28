@@ -1,0 +1,11 @@
+{
+  "name": "maneki-vfx",
+  "description": "Game VFX for Godot 4, written as JSON that compiles to GLSL.",
+  "owner": { "name": "Pluh Inc." },
+  "plugins": [
+    {
+      "name": "maneki-vfx",
+      "source": "./"
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "format": "maneki-vfx/0",
+  "name": "rogue_knife_slash",
+  "comment": "A knife slash on KayKit's Rogue (CC0, Kay Lousberg), clip 1H_Melee_Attack_Slice_Diagonal, baked with tools/bake_motion.gd to motions/rogue_slice_diagonal.motion.json (the knife on handslot.r: base 0.22 m and tip 0.95 m along its +Y). The model is not in this repository: to see the effect on it, add \"rogue\": \"<path to Rogue.glb>\" to assets and \"model\": \"rogue\", \"model_hide\": [\"Knife_Offhand\", \"1H_Crossbow\", \"2H_Crossbow\", \"Throwable\"] to preview. The tip's fast window is 0.367 to 0.433 s of the clip, fastest at 0.425 s.",
+  "space": "3d",
+  "duration": 0.4,
+  "palette": {
+    "core": "#ffffff",
+    "primary": "#a8ffe6",
+    "secondary": "#14b08e",
+    "accent": "#e6fff8",
+    "dark": "#03221b"
+  },
+  "assets": {
+    "slice": "motions/rogue_slice_diagonal.motion.json"
+  },
+  "motion": {
+    "asset": "slice",
+    "offset": 0.33
+  },
+  "anchors": {
+    "blade": [
+      "blade_base",
+      "blade_tip"
+    ]
+  },
+  "preview": {
+    "extent": 1.55,
+    "center": [
+      0,
+      1.0,
+      0
+    ],
+    "ground": 0
+  },
+  "events": [
+    {
+      "type": "cue",
+      "at": 0.095,
+      "name": "swing"
+    }
+  ],
+  "layers": [
+    {
+      "id": "crescent",
+      "type": "trail",
+      "life": 0.26,
+      "length": 0.075,
+      "segments": 40,
+      "path": {
+        "type": "anchor",
+        "anchor": "blade"
+      },
+      "opacity": {
+        "curve": [
+          [
+            0,
+            1
+          ],
+          [
+            0.5,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "material": {
+        "nodes": [
+          {
+            "id": "fade",
+            "op": "mask",
+            "axis": "u",
+            "start": 0,
+            "end": 1,
+            "feather_start": 0.01,
+            "feather_end": 0.75
+          },
+          {
+            "id": "edge",
+            "op": "remap",
+            "in": "uv.y",
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              0.2,
+              1
+            ],
+            "power": 1.8
+          },
+          {
+            "id": "streaks",
+            "op": "noise",
+            "scale": [
+              2,
+              12
+            ],
+            "speed": [
+              -5,
+              0
+            ],
+            "octaves": 2
+          },
+          {
+            "id": "grain",
+            "op": "remap",
+            "in": "streaks",
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              0.6,
+              1
+            ]
+          },
+          {
+            "id": "shape",
+            "op": "math",
+            "fn": "multiply",
+            "a": "fade",
+            "b": "edge"
+          },
+          {
+            "id": "body",
+            "op": "math",
+            "fn": "multiply",
+            "a": "shape",
+            "b": "grain"
+          },
+          {
+            "id": "cut",
+            "op": "erode",
+            "in": "body",
+            "amount": {
+              "curve": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.45,
+                  0.04
+                ],
+                [
+                  1,
+                  0.75
+                ]
+              ],
+              "ease": "in"
+            },
+            "softness": 0.18
+          },
+          {
+            "id": "ramp",
+            "op": "gradient_map",
+            "in": "cut",
+            "gradient": [
+              [
+                0,
+                "$secondary"
+              ],
+              [
+                0.5,
+                "$primary"
+              ],
+              [
+                1,
+                "$core"
+              ]
+            ]
+          }
+        ],
+        "color": "ramp",
+        "alpha": "cut",
+        "emission": {
+          "curve": [
+            [
+              0,
+              2.4
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "edge_line",
+      "type": "trail",
+      "life": 0.24,
+      "length": 0.11,
+      "width": 0.035,
+      "segments": 40,
+      "path": {
+        "type": "anchor",
+        "anchor": "blade_tip"
+      },
+      "width_along": [
+        [
+          0,
+          1
+        ],
+        [
+          0.6,
+          0.6
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "opacity": {
+        "curve": [
+          [
+            0,
+            1
+          ],
+          [
+            0.6,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "material": {
+        "color": "$accent",
+        "emission": 3
+      }
+    },
+    {
+      "id": "glint",
+      "type": "sprite",
+      "start": 0.08,
+      "life": 0.11,
+      "follow": "blade_tip",
+      "size": {
+        "curve": [
+          [
+            0,
+            0.2
+          ],
+          [
+            0.25,
+            0.75
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "ease": "out"
+      },
+      "opacity": {
+        "curve": [
+          [
+            0,
+            1
+          ],
+          [
+            0.5,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "material": {
+        "nodes": [
+          {
+            "id": "star",
+            "op": "shape",
+            "shape": "star",
+            "points": 4,
+            "radius": 0.9,
+            "thickness": 0.08
+          },
+          {
+            "id": "halo",
+            "op": "shape",
+            "shape": "glow",
+            "radius": 0.6,
+            "thickness": 0.5
+          },
+          {
+            "id": "dim",
+            "op": "math",
+            "fn": "multiply",
+            "a": "halo",
+            "b": 0.45
+          },
+          {
+            "id": "body",
+            "op": "math",
+            "fn": "max",
+            "a": "star",
+            "b": "dim"
+          }
+        ],
+        "color": "$accent",
+        "alpha": "body",
+        "emission": {
+          "curve": [
+            [
+              0,
+              4.5
+            ],
+            [
+              1,
+              1.5
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

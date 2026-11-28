@@ -1,0 +1,28 @@
+{
+  "format": "maneki-vfx/0", "name": "ground_children_3d", "space": "3d", "duration": 1.2,
+  "comment": "Fixture: a ground, bouncing, and child bursts born where parent particles land.",
+  "palette": { "core": "#ffffff", "primary": "#9fd8ff", "secondary": "#3a7bff" },
+  "preview": { "extent": 2.2, "ground": 0, "center": [0, 0.6, 0] },
+  "layers": [
+    { "id": "drops", "type": "burst", "count": 24, "seed": 3, "life": 0.4,
+      "emit_shape": "box", "emit_size": [1.6, 0.2, 1.0], "position": [0, 2.0, 0],
+      "speed": [0, 0.5], "gravity": -9.8, "lifetime": [1.5, 1.5],
+      "ground": 0, "on_ground": "die",
+      "size": [0.04, 0.05], "size_over_life": [[0, 1], [1, 1]], "alpha_over_life": [[0, 1], [1, 1]],
+      "orient": "velocity", "stretch": 0.03, "shape": "spark",
+      "color": "$primary", "emission": 2 },
+    { "id": "splash", "type": "burst", "parent": "drops", "count": 5, "seed": 4,
+      "speed": [1.0, 2.0], "direction": [0, 1, 0], "spread": 0.3, "gravity": -9.8,
+      "ground": 0, "lifetime": [0.3, 0.4], "size": [0.02, 0.035],
+      "color": "$core", "emission": 2.5 },
+    { "id": "ripple", "type": "burst", "parent": "drops", "count": 1, "seed": 5,
+      "speed": 0, "lifetime": [0.5, 0.5], "orient": "flat", "shape": "ring", "position": [0, 0.01, 0],
+      "size": [0.5, 0.5], "size_over_life": [[0, 0.1], [1, 1]], "alpha_over_life": [[0, 1], [1, 0]],
+      "color": "$primary", "emission": 1.5 },
+    { "id": "bouncers", "type": "burst", "count": 12, "seed": 9, "position": [0, 1.2, 0],
+      "speed": [2, 3.5], "direction": [0, 1, 0], "spread": 0.4, "gravity": -9.8,
+      "lifetime": [1.4, 1.4], "ground": 0, "on_ground": "bounce", "bounce": 0.55, "friction": 0.2,
+      "size": [0.06, 0.06], "size_over_life": [[0, 1], [1, 1]], "alpha_over_life": [[0, 1], [0.8, 1], [1, 0]],
+      "color": "$secondary", "emission": 2 }
+  ]
+}

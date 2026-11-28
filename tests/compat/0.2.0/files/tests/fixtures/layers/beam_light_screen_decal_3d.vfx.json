@@ -1,0 +1,60 @@
+{
+  "format": "maneki-vfx/0",
+  "name": "beam_light_screen_decal_3d",
+  "comment": "Beam (straight, sag, jagged with forks), light, screen and decal layers, the strip mesh, and the flipbook and depth_fade nodes, in one 3D spec.",
+  "space": "3d",
+  "duration": 1.0,
+  "palette": { "core": "#ffffff", "primary": "#8fd0ff", "secondary": "#2f6bff", "dark": "#050a1c" },
+  "assets": {
+    "fire": { "path": "../../../addons/maneki_vfx/textures/flipbooks/fire_loop_8x8.png", "tiles": "none" },
+    "smoke": { "path": "../../../addons/maneki_vfx/textures/flipbooks/smoke_puff_8x8.png", "tiles": "none" }
+  },
+  "preview": { "extent": 2.2, "ground": -1.0 },
+  "layers": [
+    { "id": "bolt", "type": "beam", "shape": "jagged", "from": [-1, 1.4, 0], "to": [0.4, -1, 0], "width": 0.08,
+      "branches": 3, "strike_rate": 15, "jitter": 0.18,
+      "material": {
+        "nodes": [ { "id": "core", "op": "mask", "axis": "v", "start": 0, "end": 1, "feather_start": 0.5, "feather_end": 0.5 } ],
+        "color": "$primary", "alpha": "core", "emission": 3 } },
+    { "id": "rope", "type": "beam", "shape": "sag", "from": [-1.5, 0.8, -0.5], "to": [1.5, 0.8, -0.5], "sag": 0.6, "width": 0.05,
+      "material": { "color": "$secondary", "emission": 1.5 } },
+    { "id": "laser", "type": "beam", "from": [-1.5, 0.2, 0.3], "to": [1.5, 0.2, 0.3], "width": 0.12,
+      "material": {
+        "nodes": [
+          { "id": "streak", "op": "noise", "scale": [8, 1], "speed": [-4, 0] },
+          { "id": "edge", "op": "mask", "axis": "v", "start": 0, "end": 1, "feather_start": 0.45, "feather_end": 0.45 },
+          { "id": "a", "op": "math", "fn": "multiply", "a": "streak", "b": "edge" }
+        ],
+        "color": "$core", "alpha": "a", "emission": 2.5 } },
+    { "id": "glow", "type": "light", "position": [0.4, -0.6, 0], "color": "$primary", "energy": { "curve": [[0, 6], [1, 1]] }, "range": 3, "flicker": 0.4 },
+    { "id": "scorch", "type": "decal", "position": [0.4, -1, 0], "size": [1.6, 1, 1.6],
+      "material": {
+        "nodes": [ { "id": "disc", "op": "shape", "shape": "glow", "radius": 0.95, "thickness": 0.3 } ],
+        "color": "$secondary", "alpha": "disc", "emission": 2 } },
+    { "id": "flame", "type": "sprite", "position": [-1, -0.5, 0.5], "size": 1,
+      "material": {
+        "nodes": [
+          { "id": "fb", "op": "flipbook", "texture": "fire", "fps": 24 },
+          { "id": "soft", "op": "depth_fade", "distance": 0.3 },
+          { "id": "a", "op": "math", "fn": "multiply", "a": "fb", "b": "soft" },
+          { "id": "ramp", "op": "gradient_map", "in": "fb", "gradient": [[0, "$secondary"], [0.6, "$primary"], [1, "$core"]] }
+        ],
+        "color": "ramp", "alpha": "a", "emission": 2.5 } },
+    { "id": "puff", "type": "sprite", "position": [1.2, -0.4, 0.4], "size": 1.2, "start": 0.2, "life": 0.7,
+      "material": {
+        "nodes": [ { "id": "fb", "op": "flipbook", "texture": "smoke", "channel": "a" } ],
+        "color": "#8a8f99", "alpha": "fb", "blend": "mix" } },
+    { "id": "river", "type": "mesh_shell", "position": [0, -0.98, 0],
+      "mesh": { "shape": "strip", "width": 0.6, "tile": 1, "path": { "type": "points", "points": [[0, [-2, 0, 1]], [0.5, [0, 0, 0.4]], [1, [2, 0, 1]]] } },
+      "material": {
+        "nodes": [ { "id": "flow", "op": "noise", "scale": [2, 3], "speed": [-1, 0] } ],
+        "color": "$secondary", "alpha": "flow", "emission": 1 } },
+    { "id": "rain", "type": "screen", "opacity": 0.5,
+      "material": {
+        "nodes": [
+          { "id": "streaks", "op": "noise", "scale": [60, 2], "speed": [0, -3] },
+          { "id": "a", "op": "remap", "in": "streaks", "from": [0.6, 0.9] }
+        ],
+        "color": "#a8c8ff", "alpha": "a", "emission": 0.6 } }
+  ]
+}

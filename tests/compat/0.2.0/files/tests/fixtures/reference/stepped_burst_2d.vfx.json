@@ -1,0 +1,42 @@
+{
+  "format": "maneki-vfx/0",
+  "name": "stepped_burst_2d",
+  "comment": "The clip reader's known answer, recorded with scripts/movie.sh at 60 fps and kept as stepped_burst_2d.mp4 beside this file: on the toon style (frame_step 12, so each drawing holds 5 frames), an orb grows from 0.05 s, a two-frame white flash at 0.2 s is the hit (it starts at 0.19, between frames), then a ring and sparks spread and are gone well before 0.8 s. No shake: a moving camera is what the reader warns about.",
+  "space": "2d",
+  "duration": 0.8,
+  "style": "toon",
+  "palette": { "core": "#ffffff", "primary": "#6fd6ff", "secondary": "#2a5cff", "accent": "#d8f6ff", "dark": "#06081a" },
+  "preview": { "extent": 220 },
+  "layers": [
+    {
+      "id": "orb", "type": "sprite", "start": 0.05, "life": 0.15,
+      "size": { "curve": [[0, 30], [1, 120]], "ease": "in" },
+      "material": {
+        "nodes": [
+          { "id": "dot", "op": "shape", "shape": "glow", "radius": 0.7, "thickness": 0.6 },
+          { "id": "ramp", "op": "gradient_map", "in": "dot", "gradient": [[0, "$secondary"], [0.6, "$primary"], [1, "$core"]] }
+        ],
+        "color": "ramp", "alpha": "dot", "emission": 2.5
+      }
+    },
+    {
+      "id": "flash", "type": "screen_flash", "start": 0.19, "life": 0.035, "mode": "flash", "amount": 0.85,
+      "comment": "Two frames at 60 fps (those showing 0.2 s and 0.217 s; 0.233 s is past its end), whatever the rounding. Flashes keep the smooth clock under a stepped style."
+    },
+    {
+      "id": "ring", "type": "mesh_shell", "start": 0.2, "life": 0.4,
+      "mesh": { "shape": "ring", "inner": 0.8, "outer": 1.0, "segments": 96 },
+      "scale": { "curve": [[0, [40, 40]], [1, [300, 300]]], "ease": "out" },
+      "opacity": { "curve": [[0, 1], [0.6, 0.8], [1, 0]] },
+      "material": {
+        "nodes": [ { "id": "band", "op": "mask", "axis": "v", "start": 0.0, "end": 1.0, "feather_start": 0.3, "feather_end": 0.2 } ],
+        "color": "$primary", "alpha": "band", "emission": 2.0
+      }
+    },
+    {
+      "id": "sparks", "type": "burst", "start": 0.2, "count": 16, "seed": 4,
+      "speed": [300, 600], "drag": 4, "lifetime": [0.25, 0.4], "size": [8, 12], "shape": "spark", "stretch": 0.03,
+      "color": [[0, "$core"], [0.5, "$primary"], [1, "$secondary"]], "emission": 2.5
+    }
+  ]
+}

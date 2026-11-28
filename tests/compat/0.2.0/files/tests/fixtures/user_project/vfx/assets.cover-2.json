@@ -1,0 +1,81 @@
+{
+  "assets": {
+    "streak": {
+      "path": "textures/user_streak.png",
+      "kind": "motion",
+      "tiles": "v",
+      "srgb": false,
+      "description": "About sixteen soft horizontal streaks on black, 3 to 9 px thick, grayscale (use channel r). Streaks run along u; each has a bright head at its +u end and a tail fading toward -u, so scroll it with a positive u speed. Tiles in u and v every 256 px. On an arc it reads as speed lines along the swing.",
+      "filter": "nearest"
+    },
+    "clouds": {
+      "path": "textures/user_noise.png",
+      "kind": "texture",
+      "tiles": "both",
+      "srgb": false,
+      "description": "Soft cloudy noise, grayscale (use channel r), three octaves stretched to the full 0..1 range, blobs about a quarter of the texture across. No direction. Tiles in u and v. Feed it to erode for a dissolve, to distort as the push, or sample it through swirl for a vortex."
+    }
+  },
+  "nodes": {
+    "swirl": {
+      "include": "shaders/swirl.gdshaderinc",
+      "fn": "user_swirl",
+      "out": "vec2",
+      "summary": "Twists UVs around a center: most at the center, none at radius. Outputs UVs: feed it to texture or scroll. Godot only.",
+      "args": [
+        {
+          "name": "uv",
+          "type": "uv"
+        },
+        {
+          "name": "center",
+          "type": "value2",
+          "default": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "name": "twist",
+          "type": "value",
+          "default": 360.0
+        },
+        {
+          "name": "radius",
+          "type": "value",
+          "default": 0.5
+        }
+      ]
+    },
+    "cover_1": {
+      "include": "shaders/swirl.gdshaderinc",
+      "fn": "user_swirl",
+      "out": "vec4",
+      "summary": "Twists UVs around a center: most at the center, none at radius. Outputs UVs: feed it to texture or scroll. Godot only.",
+      "args": [
+        {
+          "name": "uv",
+          "type": "uv"
+        },
+        {
+          "name": "center",
+          "type": "value2",
+          "default": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "name": "twist",
+          "type": "value",
+          "default": 360.0
+        },
+        {
+          "name": "radius",
+          "type": "value",
+          "default": 0.5
+        }
+      ]
+    }
+  }
+}

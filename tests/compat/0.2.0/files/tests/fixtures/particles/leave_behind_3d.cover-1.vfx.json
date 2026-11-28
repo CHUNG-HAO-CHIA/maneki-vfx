@@ -1,0 +1,155 @@
+{
+  "format": "maneki-vfx/0",
+  "name": "leave_behind_3d",
+  "comment": "Two streams on one emitter that swoops from left to right along a position curve. The upper one leaves its sparks hanging where they were born (leave_behind); the lower one, the same burst without it, drags its sparks along with the emitter.",
+  "space": "3d",
+  "duration": 0.8,
+  "palette": {
+    "core": "#ffffff",
+    "primary": "#7fd4ff",
+    "secondary": "#2b6bff"
+  },
+  "preview": {
+    "extent": 2.0,
+    "ground": -1.5,
+    "live": false,
+    "model_hide": [
+      "corpus"
+    ]
+  },
+  "layers": [
+    {
+      "id": "wake",
+      "type": "burst",
+      "role": "sparks",
+      "life": 0.6,
+      "rate": 160.0,
+      "seed": 3.0,
+      "leave_behind": true,
+      "position": {
+        "curve": [
+          [
+            0.0,
+            [
+              -2.0,
+              0.6,
+              0.0
+            ]
+          ],
+          [
+            0.5,
+            [
+              0.0,
+              1.1,
+              0.4
+            ]
+          ],
+          [
+            1.0,
+            [
+              2.0,
+              0.6,
+              0.0
+            ]
+          ]
+        ],
+        "ease": "in_out"
+      },
+      "speed": [
+        0.1,
+        0.4
+      ],
+      "spread": 1.0,
+      "drag": 2.0,
+      "lifetime": [
+        0.4,
+        0.6
+      ],
+      "size": [
+        0.03,
+        0.06
+      ],
+      "color": [
+        [
+          0.0,
+          "$core"
+        ],
+        [
+          0.4,
+          "$primary"
+        ],
+        [
+          1.0,
+          "$secondary"
+        ]
+      ],
+      "emission": 3.0
+    },
+    {
+      "id": "dragged",
+      "type": "burst",
+      "role": "sparks",
+      "life": 0.6,
+      "rate": 160.0,
+      "seed": 3.0,
+      "position": {
+        "curve": [
+          [
+            0.0,
+            [
+              -2.0,
+              -0.6,
+              0.0
+            ]
+          ],
+          [
+            0.5,
+            [
+              0.0,
+              -0.1,
+              0.4
+            ]
+          ],
+          [
+            1.0,
+            [
+              2.0,
+              -0.6,
+              0.0
+            ]
+          ]
+        ],
+        "ease": "in_out"
+      },
+      "speed": [
+        0.1,
+        0.4
+      ],
+      "spread": 1.0,
+      "drag": 2.0,
+      "lifetime": [
+        0.4,
+        0.6
+      ],
+      "size": [
+        0.03,
+        0.06
+      ],
+      "color": [
+        [
+          0.0,
+          "$core"
+        ],
+        [
+          0.4,
+          "$primary"
+        ],
+        [
+          1.0,
+          "$secondary"
+        ]
+      ],
+      "emission": 3.0
+    }
+  ]
+}

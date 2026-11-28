@@ -1,0 +1,174 @@
+name: test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Unit tests (Godot ${{ matrix.godot }}, ${{ matrix.os }}${{ matrix.probe && ', probe' || '' }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    continue-on-error: ${{ matrix.probe }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: Linux
+            runner: ubuntu-24.04
+            godot: 4.7.2
+            probe: false
+            zip: Godot_v4.7.2-stable_linux.x86_64.zip
+            bin: Godot_v4.7.2-stable_linux.x86_64
+            sha512: 9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65
+          - os: macOS
+            runner: macos-15
+            godot: 4.7.2
+            probe: false
+            zip: Godot_v4.7.2-stable_macos.universal.zip
+            bin: Godot.app/Contents/MacOS/Godot
+            sha512: 38aa16e5bba2083941fc5b3e54be0089bd4cc35e32415f5b9fd9a8a6a7b9818255d44532ea8ef94b5aef56c4b407c2d634fa4f657e4ebe681ebbf59b7bac69ca
+          - os: Windows
+            runner: windows-2025
+            godot: 4.7.2
+            probe: false
+            zip: Godot_v4.7.2-stable_win64.exe.zip
+            bin: Godot_v4.7.2-stable_win64_console.exe
+            sha512: 83decd58fdf67b9d657958a1ae6bf1929c20785315a81effe245874cdc57acb709bf868e00778a96984338c1b29dafdb453c6847747694621c6ecf5da2259993
+          - os: Linux
+            runner: ubuntu-24.04
+            godot: 4.6.3
+            probe: true
+            zip: Godot_v4.6.3-stable_linux.x86_64.zip
+            bin: Godot_v4.6.3-stable_linux.x86_64
+            sha512: a035258da32b77f966a5376f9fa29c30a6adde826a85ba918e1605bd1fc9823eba7d85f1dd5e748956bd2ba72827c0025ffa11bb82aec91128c407a2e723c99c
+          - os: Linux
+            runner: ubuntu-24.04
+            godot: 4.5.2
+            probe: true
+            zip: Godot_v4.5.2-stable_linux.x86_64.zip
+            bin: Godot_v4.5.2-stable_linux.x86_64
+            sha512: e3ce6194b6d4d2dcef5e5b5136752c084d9d8b9071c10bc2d2011b947ec7439a257c8d23c541cb30699f16d9edea6dff36e6e84d2bec14a8fe9b4e9aacbe5a8d
+    defaults:
+      run:
+        shell: bash
+    env:
+      GODOT_VERSION: ${{ matrix.godot }}
+      GODOT_ZIP: ${{ matrix.zip }}
+      GODOT_SHA512: ${{ matrix.sha512 }}
+      GODOT_IN_ZIP: ${{ matrix.bin }}
+    steps:
+      - name: Check out (actions/checkout v7.0.1)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Install ffmpeg
+        if: runner.os == 'Linux' && !matrix.probe
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Install Godot (checked against Godot's published SHA-512)
+        run: |
+          tmp=$(cygpath -u "$RUNNER_TEMP" 2>/dev/null || printf '%s' "$RUNNER_TEMP")
+          curl -fsSL --retry 3 -o "$tmp/$GODOT_ZIP" \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/${GODOT_ZIP}"
+          sum=$( (sha512sum "$tmp/$GODOT_ZIP" 2>/dev/null || shasum -a 512 "$tmp/$GODOT_ZIP") | cut -d' ' -f1)
+          [ "$sum" = "$GODOT_SHA512" ] || { echo "SHA-512 mismatch for $GODOT_ZIP: $sum"; exit 1; }
+          if command -v unzip >/dev/null 2>&1; then
+            unzip -q "$tmp/$GODOT_ZIP" -d "$tmp/godot"
+          else
+            7z x -y -o"$tmp/godot" "$tmp/$GODOT_ZIP" >/dev/null
+          fi
+          echo "GODOT=$tmp/godot/$GODOT_IN_ZIP" >> "$GITHUB_ENV"
+          echo "GODOT_BIN=$tmp/godot/$GODOT_IN_ZIP" >> "$GITHUB_ENV"
+
+      - name: Unit tests
+        run: |
+          "$GODOT" --version
+          "$GODOT" --headless --path . --script res://tests/run_tests.gd
+
+      - name: Shell scripts parse
+        if: ${{ !matrix.probe }}
+        run: |
+          parse=sh
+          if command -v dash >/dev/null 2>&1; then parse=dash; fi
+          for f in skills/maneki-vfx/scripts/*.sh tests/scripts_test.sh tools/release.sh; do
+            "$parse" -n "$f" || exit 1
+          done
+          bash -n tests/render_smoke.sh
+
+      - name: Install, update, migrate and pin a scratch project
+        if: ${{ !matrix.probe }}
+        run: sh tests/scripts_test.sh
+
+  compat:
+    name: Old files migrate (examples and the frozen corpus)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GODOT_VERSION: 4.7.2
+      GODOT_SHA512: 9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65
+    steps:
+      - name: Check out (actions/checkout v7.0.1), with tags
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Install Godot (checked against Godot's published SHA-512)
+        run: |
+          zip="Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/$zip" \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/${zip}"
+          echo "${GODOT_SHA512}  $RUNNER_TEMP/$zip" | sha512sum --check -
+          unzip -q "$RUNNER_TEMP/$zip" -d "$RUNNER_TEMP/godot"
+          echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" >> "$GITHUB_ENV"
+
+      - name: main changes no released file without a new version
+        if: github.ref == 'refs/heads/main' || github.base_ref == 'main'
+        run: |
+          tag=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null) || { echo "no release tag yet"; exit 0; }
+          version=$(sed -n 's/^const VERSION := "\(.*\)".*/\1/p' addons/maneki_vfx/maneki_vfx.gd)
+          paths="addons skills .claude-plugin commands gemini-extension.json"
+          if [ "v$version" = "$tag" ] && ! git diff --quiet "$tag" -- $paths; then
+            echo "This changes what $tag ships (the plugin and the skills CLI install main) without a new version."
+            echo "Work on a release branch and release it with tools/release.sh:"
+            git diff --stat "$tag" -- $paths
+            exit 1
+          fi
+          echo "main ships $tag, or a new version"
+
+      - name: The shipped examples, fixtures and styles use current names
+        run: skills/maneki-vfx/scripts/migrate.sh --project . --check addons/maneki_vfx/examples addons/maneki_vfx/styles tests/fixtures
+
+      - name: A released corpus is never edited after its tag
+        run: |
+          for dir in tests/compat/*/; do
+            v=$(basename "$dir")
+            if git rev-parse -q --verify "refs/tags/v$v" >/dev/null; then
+              git diff --exit-code "v$v" -- "tests/compat/$v" || { echo "tests/compat/$v changed since v$v"; exit 1; }
+              echo "tests/compat/$v is as tagged"
+            else
+              echo "tests/compat/$v: v$v is not tagged yet"
+            fi
+          done
+
+      - name: Every frozen corpus migrates, twice, and then validates
+        run: |
+          for dir in tests/compat/*/; do
+            v=$(basename "$dir")
+            copy="$RUNNER_TEMP/compat/$v"
+            mkdir -p "$copy"
+            cp -R "tests/compat/$v/files" "$copy/"
+            skills/maneki-vfx/scripts/migrate.sh --project . --write --from "$v" "$copy/files"
+            skills/maneki-vfx/scripts/migrate.sh --project . --check --from "$v" "$copy/files"
+            find "$copy/files" -name '*.vfx.json' | sort > "$RUNNER_TEMP/specs-$v.txt"
+            xargs skills/maneki-vfx/scripts/validate.sh --project . < "$RUNNER_TEMP/specs-$v.txt" > "$RUNNER_TEMP/validate-$v.txt"
+            echo "$v: $(grep -c ': ok$' "$RUNNER_TEMP/validate-$v.txt") of $(wc -l < "$RUNNER_TEMP/specs-$v.txt") specs validate after migration"
+          done

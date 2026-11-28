@@ -1,0 +1,19 @@
+{
+  "format": "maneki-vfx/0", "name": "flipbook_2d", "space": "2d", "duration": 1.6, "loop": true,
+  "comment": "Fixture: a flipbook on particles. Top row: frames once over each life (the ring grows, the notch turns). Bottom row: 8 frames a second, looping, each particle starting on a random frame. Color per particle from color_random. The texture is made by make_textures.gd.",
+  "palette": { "core": "#ffffff", "primary": "#8fe3ff", "secondary": "#ff8fd1" },
+  "assets": { "flip": "textures/flip_4x4.png" },
+  "preview": { "extent": 220 },
+  "layers": [
+    { "id": "over_life", "type": "burst", "rate": 5, "prewarm": true, "seed": 2, "position": [0, -90],
+      "emit_shape": "box", "emit_size": [170, 0, 0], "speed": 0, "lifetime": [1.6, 1.6],
+      "shape": "texture", "texture": "flip", "tiles": [4, 4],
+      "size": [70, 70], "size_over_life": [[0, 1], [1, 1]], "alpha_over_life": [[0, 0], [0.08, 1], [0.92, 1], [1, 0]],
+      "color": "#ffffff", "color_random": [[0, "$primary"], [1, "$secondary"]], "emission": 1.4 },
+    { "id": "looping", "type": "burst", "rate": 5, "prewarm": true, "seed": 3, "position": [0, 90],
+      "emit_shape": "box", "emit_size": [170, 0, 0], "speed": 0, "lifetime": [1.6, 1.6],
+      "shape": "texture", "texture": "flip", "tiles": [4, 4], "frames": 16, "fps": 8, "random_frame": true,
+      "size": [70, 70], "size_over_life": [[0, 1], [1, 1]], "alpha_over_life": [[0, 0], [0.08, 1], [0.92, 1], [1, 0]],
+      "color": "$core", "emission": 1.4 }
+  ]
+}

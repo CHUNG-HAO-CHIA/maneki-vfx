@@ -1,0 +1,35 @@
+{
+ "comment": "Lint fixture for runtime/lint.gd: the validator prints exactly one WARNING for this spec, and it starts with the text that follows \"expect lint\" at the end (\"none\": no WARNING). expect lint: Anatomy: nothing changes intensity over its life",
+ "space": "3d",
+ "duration": 0.5,
+ "layers": [
+  {
+   "type": "sprite",
+   "id": "a",
+   "start": 0,
+   "life": 0.3,
+   "material": {
+    "nodes": [
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow"
+     }
+    ],
+    "color": "$core",
+    "emission": 3
+   }
+  },
+  {
+   "type": "sprite",
+   "id": "b",
+   "start": 0.1,
+   "life": 0.2,
+   "material": {
+    "color": "$primary",
+    "emission": 2,
+    "alpha": 0.5
+   }
+  }
+ ]
+}

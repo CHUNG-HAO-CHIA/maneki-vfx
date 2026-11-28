@@ -1,0 +1,20 @@
+{
+  "space": "3d",
+  "duration": 0.6,
+  "style": "toon",
+  "assets": { "streak": "textures/user_streak.png" },
+  "layers": [
+    {
+      "type": "mesh_shell", "mesh": "arc_180", "start": 0.0, "life": 0.25,
+      "material": {
+        "nodes": [
+          { "id": "tex", "op": "scroll", "texture": "streak", "speed": [3.0, 0.0] },
+          { "id": "cut", "op": "erode", "in": "tex", "amount": { "curve": [[0, 0.0], [1, 1.0]] } }
+        ],
+        "emission": 4.0
+      }
+    },
+    { "type": "screen_flash", "start": 0.05, "life": 0.05, "mode": "invert" },
+    { "type": "burst", "start": 0.08, "count": 40, "speed": [4, 9], "gravity": -6 }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "format": "maneki-vfx/0",
+  "name": "sky_glow_2d",
+  "comment": "The 2D twin of sky_glow_3d: an orange hit over a pale sky, its halo, ring and sparks backed so they keep their color, the halo and the ring held to their hue, the white core plain add.",
+  "space": "2d",
+  "duration": 0.8,
+  "palette": {"core": "#ffffff", "primary": "#ff8a2a", "secondary": "#c23a12"},
+  "preview": {"extent": 220, "background": "#cfe3f5"},
+  "layers": [
+    {"id": "halo", "type": "sprite", "role": "glow", "life": 0.5, "size": 240,
+     "scale": {"curve": [[0, 0.4], [1, 1.2]], "ease": "out"}, "opacity": {"curve": [[0, 1], [1, 0]]},
+     "material": {"nodes": [{"id": "disc", "op": "shape", "shape": "circle", "radius": 0.5, "softness": 0.5}], "alpha": "disc", "color": "$primary", "emission": 2.5, "backing": 0.8, "keep_hue": true}},
+    {"id": "ring", "type": "mesh_shell", "role": "glow", "start": 0.04, "life": 0.4,
+     "mesh": {"shape": "ring", "inner": 0.8, "outer": 1.0},
+     "scale": {"curve": [[0, 40], [1, 180]], "ease": "out"}, "opacity": {"curve": [[0, 1], [1, 0]]},
+     "material": {"color": [3, 1.2, 0.3], "emission": 1.5, "backing": 0.6, "keep_hue": true}},
+    {"id": "sparks", "type": "burst", "role": "sparks", "count": 24, "seed": 5, "speed": [200, 400], "lifetime": [0.3, 0.5],
+     "size": [6, 12], "color": [[0, "$core"], [0.3, "$primary"], [1, "$secondary"]], "emission": 3, "backing": 0.7, "keep_hue": true},
+    {"id": "core", "type": "sprite", "role": "core", "life": 0.15, "size": 90, "opacity": {"curve": [[0, 1], [1, 0]]},
+     "material": {"nodes": [{"id": "dot", "op": "shape", "shape": "circle", "radius": 0.5, "softness": 0.8}], "alpha": "dot", "color": "$core", "emission": 4}}
+  ],
+  "events": [{"type": "shake", "at": 0.0, "amplitude": 6, "duration": 0.2}]
+}

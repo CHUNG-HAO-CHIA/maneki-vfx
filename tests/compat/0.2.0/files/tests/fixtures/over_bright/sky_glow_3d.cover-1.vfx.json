@@ -1,0 +1,196 @@
+{
+  "format": "maneki-vfx/0",
+  "name": "sky_glow_3d",
+  "comment": "An orange magic hit over a pale sky. The halo, the ring and the sparks take backing, so they darken the sky under them before they add their light and keep their orange; the halo and the ring also take keep_hue. The white core is plain add and carries the bloom.",
+  "space": "3d",
+  "duration": 0.8,
+  "palette": {
+    "core": "#ffffff",
+    "primary": "#ff8a2a",
+    "secondary": "#c23a12"
+  },
+  "preview": {
+    "extent": 1.5,
+    "background": "#cfe3f5"
+  },
+  "layers": [
+    {
+      "id": "halo",
+      "type": "sprite",
+      "role": "glow",
+      "life": 0.5,
+      "size": 1.6,
+      "scale": {
+        "curve": [
+          [
+            0.0,
+            0.4
+          ],
+          [
+            1.0,
+            1.2
+          ]
+        ],
+        "ease": "out"
+      },
+      "opacity": {
+        "curve": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ]
+      },
+      "material": {
+        "nodes": [
+          {
+            "id": "disc",
+            "op": "shape",
+            "shape": "circle",
+            "radius": 0.5,
+            "softness": 0.5
+          }
+        ],
+        "alpha": "disc",
+        "color": "$primary",
+        "emission": 2.5,
+        "backing": 0.8,
+        "keep_hue": true
+      }
+    },
+    {
+      "id": "ring",
+      "type": "mesh_shell",
+      "role": "glow",
+      "start": 0.04,
+      "life": 0.4,
+      "mesh": {
+        "shape": "ring",
+        "inner": 0.8,
+        "outer": 1.0,
+        "bow": 0.0
+      },
+      "rotation": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "scale": {
+        "curve": [
+          [
+            0.0,
+            0.3
+          ],
+          [
+            1.0,
+            1.4
+          ]
+        ],
+        "ease": "out"
+      },
+      "opacity": {
+        "curve": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ]
+      },
+      "material": {
+        "color": [
+          3.0,
+          1.2,
+          0.3
+        ],
+        "emission": 1.5,
+        "backing": 0.6,
+        "keep_hue": true
+      }
+    },
+    {
+      "id": "sparks",
+      "type": "burst",
+      "role": "sparks",
+      "count": 24.0,
+      "seed": 5.0,
+      "speed": [
+        2.0,
+        4.0
+      ],
+      "lifetime": [
+        0.3,
+        0.5
+      ],
+      "size": [
+        0.04,
+        0.08
+      ],
+      "color": [
+        [
+          0.0,
+          "$core"
+        ],
+        [
+          0.3,
+          "$primary"
+        ],
+        [
+          1.0,
+          "$secondary"
+        ]
+      ],
+      "emission": 3.0,
+      "backing": 0.7,
+      "keep_hue": true
+    },
+    {
+      "id": "core",
+      "type": "sprite",
+      "role": "core",
+      "life": 0.15,
+      "size": 0.6,
+      "opacity": {
+        "curve": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ]
+      },
+      "material": {
+        "nodes": [
+          {
+            "id": "dot",
+            "op": "shape",
+            "shape": "circle",
+            "radius": 0.5,
+            "softness": 0.8
+          }
+        ],
+        "alpha": "dot",
+        "color": "$core",
+        "emission": 4.0
+      }
+    }
+  ],
+  "events": [
+    {
+      "type": "shake",
+      "at": 0.0,
+      "amplitude": 0.15,
+      "duration": 0.2
+    }
+  ]
+}

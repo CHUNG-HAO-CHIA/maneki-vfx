@@ -1,0 +1,10 @@
+{
+  "name": "maneki-vfx",
+  "description": "Game VFX for Godot 4, written as JSON that compiles to GLSL. Describe an effect and your coding agent builds it. Adds /maneki-vfx:vfx-new and /maneki-vfx:vfx-restyle.",
+  "version": "0.2.0",
+  "author": { "name": "Pluh Inc." },
+  "homepage": "https://github.com/francosae/maneki-vfx",
+  "repository": "https://github.com/francosae/maneki-vfx",
+  "license": "MIT",
+  "keywords": ["godot", "vfx", "game-dev", "particles", "shaders"]
+}

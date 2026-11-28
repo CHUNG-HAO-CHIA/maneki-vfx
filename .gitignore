@@ -1,0 +1,6 @@
+.godot/
+*.sheet.png
+*.frame.png
+/out/
+*.import
+.maneki-vfx/

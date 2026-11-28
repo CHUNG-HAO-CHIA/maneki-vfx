@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>maneki-vfx: game VFX for Godot 4, written as JSON that compiles to GLSL</title>
+<meta name="description" content="Game VFX for Godot 4, written as JSON that compiles to GLSL. Describe an effect or show a screenshot of your game, and your coding agent builds it: 2D and 3D, twelve styles, effects that follow your characters. Open source, MIT.">
+<link rel="canonical" href="https://francosae.github.io/maneki-vfx/">
+<meta name="theme-color" content="#FCFBF8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="maneki-vfx">
+<meta property="og:url" content="https://francosae.github.io/maneki-vfx/">
+<meta property="og:title" content="maneki-vfx: game VFX for Godot 4, as JSON that compiles to GLSL">
+<meta property="og:description" content="Game VFX for Godot 4, written as JSON that compiles to GLSL.">
+<meta property="og:image" content="https://francosae.github.io/maneki-vfx/site/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="maneki-vfx: game VFX for Godot 4, written as JSON that compiles to GLSL. Six effects in Godot: lightning, a portal, a beam, ice shards, a meteor strike and a pillar of light.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="maneki-vfx: game VFX for Godot 4, as JSON that compiles to GLSL">
+<meta name="twitter:description" content="Game VFX for Godot 4, written as JSON that compiles to GLSL.">
+<meta name="twitter:image" content="https://francosae.github.io/maneki-vfx/site/og.jpg">
+<meta name="twitter:image:alt" content="maneki-vfx: game VFX for Godot 4, written as JSON that compiles to GLSL. Six effects in Godot.">
+<link rel="icon" type="image/png" sizes="32x32" href="site/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="site/favicon-64.png">
+<link rel="apple-touch-icon" href="site/apple-touch-icon.png">
+<link rel="preload" href="site/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/style.css">
+<script src="site/deal.js" defer></script>
+<script src="site/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#deck">Skip to the effects</a>
+<div class="bar-top">
+  <header class="nav wrap">
+    <a class="brand" href="./" aria-label="maneki-vfx, top of the page">
+      <span class="mark px" aria-hidden="true"><svg viewBox="0 0 7 7"><path fill="#F7F3EA" d="M3 0h1v2H3zM2 2h3v1H2zM0 3h3v1H0zM4 3h3v1H4zM2 4h3v1H2zM3 5h1v2H3z"/><path fill="#F2603A" d="M3 3h1v1H3z"/></svg></span>maneki-vfx<span class="ver pix px">v0.2.0</span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#deck">Effects</a><a href="#format">Format</a><a href="https://github.com/francosae/maneki-vfx#docs">Docs</a>
+      <a class="btn sm px" href="https://github.com/francosae/maneki-vfx"><svg class="star" viewBox="0 0 11 10" aria-hidden="true"><path d="M5 0h1v1H5zM4 1h3v2H4zM0 3h11v1H0zM1 4h9v1H1zM2 5h7v2H2zM1 7h4v1H1zM6 7h4v1H6zM1 8h3v1H1zM7 8h3v1H7zM0 9h2v1H0zM9 9h2v1H9z"/></svg>Star<span class="sr"> maneki-vfx on GitHub</span><span class="count pix px" data-stars hidden></span></a>
+    </nav>
+  </header>
+</div>
+
+<main>
+  <section class="hero wrap" aria-labelledby="top-h">
+    <div class="copy-col">
+      <p class="label pix">Open source &middot; Godot 4.7+ &middot; 2D and 3D</p>
+      <h1 id="top-h">Game VFX for Godot&nbsp;4, written as JSON that compiles to GLSL.</h1>
+      <p class="lede">Describe an effect, or show it a screenshot of your game. Your coding agent builds it in Godot.</p>
+      <div class="cta-row">
+        <button type="button" class="btn big copy px" id="install" data-copy="install-prompt" data-what="the install prompt" data-confirm="install-confirm"><svg viewBox="0 0 16 16" class="go" aria-hidden="true"><path d="M5 5h9v9H5zM2 11V2h9"/></svg><svg viewBox="0 0 16 16" class="ok" aria-hidden="true"><path d="M2 8.5l4 4L14 4"/></svg><span data-label>Copy install prompt</span></button>
+        <a class="quiet" href="https://github.com/francosae/maneki-vfx">View on GitHub <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <p class="confirm" id="install-confirm" hidden>Copied. Paste it into your agent, opened in your Godot project.</p>
+      <details class="routes">
+        <summary>Or install it as a plugin, an extension or a skill</summary>
+        <div class="route-lines">
+          <p class="r-name pix">Claude Code</p>
+          <div class="line px"><code id="cc-1">/plugin marketplace add francosae/maneki-vfx</code><button type="button" class="copy px" data-copy="cc-1" data-what="the first Claude Code line" aria-label="Copy /plugin marketplace add francosae/maneki-vfx"><svg viewBox="0 0 16 16" class="go" aria-hidden="true"><path d="M5 5h9v9H5zM2 11V2h9"/></svg><svg viewBox="0 0 16 16" class="ok" aria-hidden="true"><path d="M2 8.5l4 4L14 4"/></svg><span data-label>Copy</span></button></div>
+          <div class="line px"><code id="cc-2">/plugin install maneki-vfx@maneki-vfx</code><button type="button" class="copy px" data-copy="cc-2" data-what="the second Claude Code line" aria-label="Copy /plugin install maneki-vfx@maneki-vfx"><svg viewBox="0 0 16 16" class="go" aria-hidden="true"><path d="M5 5h9v9H5zM2 11V2h9"/></svg><svg viewBox="0 0 16 16" class="ok" aria-hidden="true"><path d="M2 8.5l4 4L14 4"/></svg><span data-label>Copy</span></button></div>
+          <p class="r-name pix">Codex, in your terminal</p>
+          <div class="line px"><code id="cx-1">codex plugin marketplace add francosae/maneki-vfx</code><button type="button" class="copy px" data-copy="cx-1" data-what="the first Codex line" aria-label="Copy codex plugin marketplace add francosae/maneki-vfx"><svg viewBox="0 0 16 16" class="go" aria-hidden="true"><path d="M5 5h9v9H5zM2 11V2h9"/></svg><svg viewBox="0 0 16 16" class="ok" aria-hidden="true"><path d="M2 8.5l4 4L14 4"/></svg><span data-label>Copy</span></button></div>
+          <div class="line px"><code id="cx-2">codex plugin add maneki-vfx@maneki-vfx</code><button type="button" class="copy px" data-copy="cx-2" data-what="the second Codex line" aria-label="Copy codex plugin add maneki-vfx@maneki-vfx"><svg viewBox="0 0 16 16" class="go" aria-hidden="true"><path d="M5 5h9v9H5zM2 11V2h9"/></svg><svg viewBox="0 0 16 16" class="ok" aria-hidden="true"><path d="M2 8.5l4 4L14 4"/></svg><span data-label>Copy</span></button></div>
+          <p class="r-name pix">Gemini CLI</p>
+          <div class="line px"><code id="gm-1">gemini extensions install https://github.com/francosae/maneki-vfx</code><button type="button" class="copy px" data-copy="gm-1" data-what="the Gemini CLI line" aria-label="Copy gemini extensions install https://github.com/francosae/maneki-vfx"><svg viewBox="0 0 16 16" class="go" aria-hidden="true"><path d="M5 5h9v9H5zM2 11V2h9"/></svg><svg viewBox="0 0 16 16" class="ok" aria-hidden="true"><path d="M2 8.5l4 4L14 4"/></svg><span data-label>Copy</span></button></div>
+          <p class="r-name pix">Cursor, Copilot, OpenCode and others</p>
+          <div class="line px"><code id="skills">npx skills add francosae/maneki-vfx</code><button type="button" class="copy px" data-copy="skills" data-what="the skills command" aria-label="Copy npx skills add francosae/maneki-vfx"><svg viewBox="0 0 16 16" class="go" aria-hidden="true"><path d="M5 5h9v9H5zM2 11V2h9"/></svg><svg viewBox="0 0 16 16" class="ok" aria-hidden="true"><path d="M2 8.5l4 4L14 4"/></svg><span data-label>Copy</span></button></div>
+          <p class="fine">Needs Godot 4.7 or later, a GPU and a POSIX shell. Tested on macOS only so far.</p>
+        </div>
+      </details>
+      <script type="text/plain" id="install-prompt">Install maneki-vfx into this Godot project. maneki-vfx lets you author game VFX as JSON effect specs that a
+Godot addon plays, and render them to contact sheets you can look at.
+
+If you run commands in a sandbox: the clone in step 1 needs the network, and the self-test in step 4 opens a
+window. Ask me to approve those commands outside the sandbox (in Codex, request escalated permissions). Never
+search the disk for another copy of maneki-vfx.
+
+1. Clone the repository into a temporary folder outside this project:
+   git clone --depth 1 https://github.com/francosae/maneki-vfx <temp>/maneki-vfx
+2. Copy the folder <temp>/maneki-vfx/skills/maneki-vfx into the folder you load this project's skills from:
+   .claude/skills/maneki-vfx for Claude Code, .agents/skills/maneki-vfx for Codex, Cursor, Gemini CLI, GitHub
+   Copilot, OpenCode and most others. If that folder already exists, maneki-vfx is installed: delete the old
+   folder first, then copy, so the new skill replaces it instead of landing inside it. If your sandbox will not
+   let you write there (Codex keeps .agents read-only), ask me to approve the copy outside the sandbox; never
+   put the skill in a folder you do not read.
+   If you do not load skills from a folder, use .agents/skills/maneki-vfx, read its SKILL.md now, and follow it
+   for every effect task. Below, <skill> is the folder you copied it to.
+3. Install the addon (the scripts are POSIX sh):
+   <skill>/scripts/install-addon.sh --project <this project> --from <temp>/maneki-vfx
+   It copies addons/maneki_vfx into the project, enables the plugin and registers the ManekiVfx autoload.
+   Tell me every change it reports to project.godot. If it says addons/maneki_vfx already exists, this is an
+   update: show me the two versions, and ask me before you run the same command with --update. It then prints
+   the changelog entries between them: show me the Breaking ones. If it ends with a migrate.sh command, show me
+   the files it lists and run that command only with my yes.
+4. Run the self-test: <skill>/scripts/check.sh --project <this project>
+   It needs Godot 4.7 or later and opens a small window for a few seconds. Its last line is the path of a
+   contact sheet: open that image, look at it, and show it to me. If it suggests a .gitignore line, add it.
+5. If this project will use 2D effects that glow, tell me that this needs HDR 2D, which changes how all 2D art
+   in the game blends, and ask me before running install-addon.sh again with --hdr-2d.
+6. Matching an effect to a reference video needs ffmpeg and ffprobe; nothing else does. If they are not on
+   PATH, tell me, and do not install them unless I ask.
+7. Delete <temp>/maneki-vfx. From now on, when I ask for an effect, follow the maneki-vfx skill.</script>
+    </div>
+    <div class="stage px">
+      <figure class="shot px">
+        <video id="hero-video" muted playsinline loop preload="none" poster="site/hero-poster.webp" width="960" height="540" aria-label="A meteor strike, a charged energy beam, a ground slam with a line of fire, and a lightning strike, each a maneki-vfx effect in Godot"><source src="site/hero.mp4" type="video/mp4"></video>
+        <button type="button" class="toggle px" data-toggle="hero-video" aria-label="Play"><svg class="i-play" viewBox="0 0 8 9" aria-hidden="true"><path d="M0 0h2v1h2v1h2v1h2v3H6v1H4v1H2v1H0z"/></svg><svg class="i-pause" viewBox="0 0 8 9" aria-hidden="true"><path d="M1 0h2v9H1zM5 0h2v9H5z"/></svg></button>
+        <figcaption class="tag pix px" id="hero-cap">Four effects in Godot</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="deck" id="deck" aria-labelledby="deck-h">
+    <div class="wrap head">
+      <div class="t"><h2 id="deck-h">Every card is a real effect.</h2></div>
+      <p class="b">Recorded in Godot. Open a card for the words that made it, or the line that restyles it.</p>
+    </div>
+    <div class="table px">
+      <div class="table-in">
+        <div class="zone">
+          <div class="zone-bar">
+            <p class="chip pix px">01 &middot; Deal a hand</p>
+            <p class="readout" id="readout">hand 1 of 6 &middot; 34 cards</p>
+            <button type="button" class="btn sm px deal" id="deal" aria-keyshortcuts="d"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M2 0h7v7H8V1H2zM0 2h7v7H0z"/></svg>Deal six more<kbd class="pix px" aria-hidden="true">D</kbd></button>
+          </div>
+          <ul class="hand" id="hand" aria-label="Your hand of six effects">
+            <li class="slot" style="--r:-1.54deg;--y:1px"><button type="button" class="card px" data-id="aura" aria-haspopup="dialog"><span class="pic px"><img src="site/deck/aura.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="open px" aria-hidden="true"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h3v1H1v2H0zM6 0h3v3H8V1H6zM0 6h1v2h2v1H0zM8 6h1v3H6V8h2z"/></svg></span></span><span class="meta"><span class="nm">Power-up aura</span><span class="kind pix"><span class="sr">, </span>character</span></span></button></li>
+            <li class="slot" style="--r:1.83deg;--y:0px"><button type="button" class="card px" data-id="meteor" aria-haspopup="dialog"><span class="pic px"><img src="site/deck/meteor.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="open px" aria-hidden="true"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h3v1H1v2H0zM6 0h3v3H8V1H6zM0 6h1v2h2v1H0zM8 6h1v3H6V8h2z"/></svg></span></span><span class="meta"><span class="nm">Meteor strike</span><span class="kind pix"><span class="sr">, </span>long</span></span></button></li>
+            <li class="slot" style="--r:-1.08deg;--y:4px"><button type="button" class="card px" data-id="s-anime" aria-haspopup="dialog"><span class="pic px"><img src="site/deck/s-anime.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="open px" aria-hidden="true"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h3v1H1v2H0zM6 0h3v3H8V1H6zM0 6h1v2h2v1H0zM8 6h1v3H6V8h2z"/></svg></span></span><span class="meta"><span class="nm">Beam</span><span class="kind pix"><span class="sr">, </span>anime</span></span></button></li>
+            <li class="slot" style="--r:2.11deg;--y:4px"><button type="button" class="card px" data-id="explosion" aria-haspopup="dialog"><span class="pic px"><img src="site/deck/explosion.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="open px" aria-hidden="true"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h3v1H1v2H0zM6 0h3v3H8V1H6zM0 6h1v2h2v1H0zM8 6h1v3H6V8h2z"/></svg></span></span><span class="meta"><span class="nm">Big explosion</span><span class="kind pix"><span class="sr">, </span>hit</span></span></button></li>
+            <li class="slot" style="--r:-0.7deg;--y:-2px"><button type="button" class="card px" data-id="s-ink" aria-haspopup="dialog"><span class="pic px"><img src="site/deck/s-ink.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="open px" aria-hidden="true"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h3v1H1v2H0zM6 0h3v3H8V1H6zM0 6h1v2h2v1H0zM8 6h1v3H6V8h2z"/></svg></span></span><span class="meta"><span class="nm">Ground slam</span><span class="kind pix"><span class="sr">, </span>ink</span></span></button></li>
+            <li class="slot" style="--r:2.03deg;--y:-1px"><button type="button" class="card px" data-id="bloom" aria-haspopup="dialog"><span class="pic px"><img src="site/deck/bloom.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="open px" aria-hidden="true"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h3v1H1v2H0zM6 0h3v3H8V1H6zM0 6h1v2h2v1H0zM8 6h1v3H6V8h2z"/></svg></span></span><span class="meta"><span class="nm">Healing bloom</span><span class="kind pix"><span class="sr">, </span>magic</span></span></button></li>
+          </ul>
+        </div>
+        <div class="zone">
+          <div class="zone-bar"><p class="chip pix px">02 &middot; On a character</p></div>
+          <article class="built px" aria-labelledby="built-h">
+            <div class="b-media px">
+              <video id="built-video" muted playsinline loop preload="none" data-poster="site/deck/follow-fists.webp" aria-label="A fighter throws a punch in Godot; flames stay on both fists and trail through the punch"><source src="site/deck/follow-fists.mp4" type="video/mp4"></video>
+              <button type="button" class="toggle px" data-toggle="built-video" aria-label="Play"><svg class="i-play" viewBox="0 0 8 9" aria-hidden="true"><path d="M0 0h2v1h2v1h2v1h2v3H6v1H4v1H2v1H0z"/></svg><svg class="i-pause" viewBox="0 0 8 9" aria-hidden="true"><path d="M1 0h2v9H1zM5 0h2v9H5z"/></svg></button>
+            </div>
+            <h3 class="b-h" id="built-h">It follows your model.</h3>
+            <p class="b-q"><span class="q quoted" id="built-prompt">make her fists burn: flames that stay on both hands and trail through the punch</span></p>
+            <div class="b-row">
+              <button type="button" class="copy px" data-copy="built-prompt" data-what="the prompt" aria-label="Copy the prompt: make her fists burn"><svg viewBox="0 0 16 16" class="go" aria-hidden="true"><path d="M5 5h9v9H5zM2 11V2h9"/></svg><svg viewBox="0 0 16 16" class="ok" aria-hidden="true"><path d="M2 8.5l4 4L14 4"/></svg><span data-label>Copy the prompt</span></button>
+              <a class="b-link" href="https://github.com/francosae/maneki-vfx/blob/HEAD/docs/in-your-game.md">Bind one to a skeleton <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <p class="sr" id="deal-status" role="status" aria-live="polite"></p>
+    <script type="application/json" id="deck-cards">[{"id":"explosion","tag":"hit","name":"Big explosion","fam":"explosion","style":null,"prompt":"a big fiery explosion with debris and smoke","note":null},{"id":"campfire","tag":"ambient","name":"Campfire","fam":"campfire","style":null,"prompt":"a campfire with smoke and embers for my camp at night","note":null},{"id":"beam","tag":"long","name":"Charged beam","fam":"beam","style":null,"prompt":"a charged energy wave: energy gathers into a ball for a second, then a huge beam fires across the screen and keeps pushing for two seconds before it dies out","note":null},{"id":"fireflies","tag":"ambient","name":"Fireflies","fam":"fireflies","style":null,"prompt":"fireflies drifting over the grass at night","note":null},{"id":"fissure","tag":"long","name":"Fissure slam","fam":"fissure","style":null,"prompt":"a heavy ground slam: a shockwave on impact, then a line of fire cracks through the ground away from the hit and erupts at the far end","note":null},{"id":"flower","tag":"magic","name":"Flower pickup","fam":"flower","style":"toon","prompt":"this is a screenshot of my game: ref/my_game.png. make a sparkle burst for when a spirit picks up a flower. it has to match the look of my game","note":"Made to match a screenshot of a game."},{"id":"slam","tag":"hit","name":"Ground slam","fam":"slam","style":null,"prompt":"a ground slam shockwave that cracks the ground","note":null},{"id":"bloom","tag":"magic","name":"Healing bloom","fam":"bloom","style":"toon","prompt":"same look: a healing bloom that grows out of the ground around the spirit, holds for a couple of seconds, then fades","note":"Asked next, in the same look."},{"id":"ice","tag":"magic","name":"Ice shards","fam":"ice","style":null,"prompt":"an ice spell: shards burst up out of the ground","note":null},{"id":"lightning","tag":"hit","name":"Lightning strike","fam":"lightning","style":null,"prompt":"a lightning strike that scorches the grass","note":null},{"id":"meteor","tag":"long","name":"Meteor strike","fam":"meteor","style":null,"prompt":"a meteor falls out of the sky, slams into the field and leaves a burning crater","note":null},{"id":"portal","tag":"magic","name":"Purple portal","fam":"portal","style":null,"prompt":"a swirling purple portal","note":null},{"id":"rain","tag":"weather","name":"Heavy rain","fam":"rain","style":null,"prompt":"heavy rain with splashes on the ground","note":null},{"id":"petals","tag":"weather","name":"Blossom wind","fam":"petals","style":null,"prompt":"cherry blossom petals drifting on the wind","note":null},{"id":"pillar","tag":"magic","name":"Summoning pillar","fam":"pillar","style":null,"prompt":"a summoning circle that draws itself on the ground, then fires a pillar of light","note":null},{"id":"whirlwind","tag":"weather","name":"Whirlwind","fam":"whirlwind","style":null,"prompt":"a whirlwind that builds up, holds for a few seconds pulling leaves and dust around it, then dies down","note":null},{"id":"beam-end","tag":"long","name":"Charged beam, head-on","fam":"beam","style":null,"prompt":"a charged energy wave: energy gathers into a ball for a second, then a huge beam fires across the screen and keeps pushing for two seconds before it dies out","note":"Seen from the beam's far end."},{"id":"meteor-low","tag":"long","name":"Meteor, from the grass","fam":"meteor","style":null,"prompt":"a meteor falls out of the sky, slams into the field and leaves a burning crater","note":"Seen from just over the grass."},{"id":"pillar-low","tag":"magic","name":"Pillar, from below","fam":"pillar","style":null,"prompt":"a summoning circle that draws itself on the ground, then fires a pillar of light","note":"Seen from just over the grass."},{"id":"fissure-end","tag":"long","name":"Fissure, head-on","fam":"fissure","style":null,"prompt":"a heavy ground slam: a shockwave on impact, then a line of fire cracks through the ground away from the hit and erupts at the far end","note":"Seen from the far end of the crack."},{"id":"kick","tag":"character","name":"Fire crescent kick","fam":"kick","style":null,"prompt":"give the kick a crescent of fire that follows her foot","note":null},{"id":"aura","tag":"character","name":"Power-up aura","fam":"aura","style":null,"prompt":"when she powers up, a red aura should rise off her whole body and follow her as she moves","note":null},{"id":"s-anime","tag":"anime","name":"Beam","fam":"beam","style":"anime","prompt":null,"note":null},{"id":"s-cyberpunk","tag":"cyberpunk","name":"Lightning","fam":"lightning","style":"cyberpunk","prompt":null,"note":null},{"id":"s-dark-fantasy","tag":"dark fantasy","name":"Pillar","fam":"pillar","style":"dark_fantasy","prompt":null,"note":null},{"id":"s-flipbook-drawn","tag":"flipbook drawn","name":"Fissure","fam":"fissure","style":"flipbook_drawn","prompt":null,"note":null},{"id":"s-hologram","tag":"hologram","name":"Shield","fam":"shield","style":"hologram","prompt":null,"note":null},{"id":"s-ink","tag":"ink","name":"Ground slam","fam":"slam","style":"ink","prompt":null,"note":null},{"id":"s-painterly","tag":"painterly","name":"Pillar","fam":"pillar","style":"painterly","prompt":null,"note":null},{"id":"s-pixel-art","tag":"pixel art","name":"Shield","fam":"shield","style":"pixel_art","prompt":null,"note":null},{"id":"s-realistic","tag":"realistic","name":"Explosion","fam":"explosion","style":"realistic","prompt":null,"note":null},{"id":"s-retro-3d","tag":"retro 3D","name":"Fissure","fam":"fissure","style":"retro_3d","prompt":null,"note":null},{"id":"s-storybook","tag":"storybook","name":"Ground slam","fam":"slam","style":"storybook","prompt":null,"note":null},{"id":"s-toon","tag":"toon","name":"Ice burst","fam":"ice","style":"toon","prompt":null,"note":null}]</script>
+  </section>
+
+  <section class="light wrap" id="format" aria-labelledby="format-h">
+    <div class="head">
+      <div class="t"><p class="label pix">The format</p><h2 id="format-h">One JSON file of layers on a timeline.</h2></div>
+      <p class="b">A 2D hit spark: a star-shaped flare that cools from white to orange, and a burst of sparks. Each material is a small graph of shader nodes that the addon compiles to a Godot shader (GLSL); you never write shader code. Every field is in the <a href="https://github.com/francosae/maneki-vfx/blob/HEAD/skills/maneki-vfx/references/catalog.md">catalog</a>.</p>
+    </div>
+    <div class="fmt">
+      <div class="code px">
+        <div class="bar"><span class="pix">vfx/hit_spark.vfx.json</span></div>
+        <pre tabindex="0" role="region" aria-label="The hit spark spec, vfx/hit_spark.vfx.json"><code><span class="p">{</span>
+  <span class="k">"format"</span>: <span class="s">"maneki-vfx/0"</span><span class="p">,</span>
+  <span class="k">"name"</span>: <span class="s">"hit_spark"</span><span class="p">,</span>
+  <span class="k">"space"</span>: <span class="s">"2d"</span><span class="p">,</span>
+  <span class="k">"duration"</span>: <span class="n">0.36</span><span class="p">,</span>
+  <span class="k">"palette"</span>: <span class="p">{</span> <span class="k">"core"</span>: <span class="s">"#ffffff"</span><span class="p">,</span> <span class="k">"primary"</span>: <span class="s">"#ffc23d"</span><span class="p">,</span> <span class="k">"secondary"</span>: <span class="s">"#ff4d12"</span> <span class="p">}</span><span class="p">,</span>
+  <span class="k">"preview"</span>: <span class="p">{</span> <span class="k">"extent"</span>: <span class="n">170</span> <span class="p">}</span><span class="p">,</span>
+  <span class="k">"events"</span>: <span class="p">[</span>
+    <span class="p">{</span> <span class="k">"type"</span>: <span class="s">"hit_stop"</span><span class="p">,</span> <span class="k">"at"</span>: <span class="n">0.03</span><span class="p">,</span> <span class="k">"duration"</span>: <span class="n">0.05</span> <span class="p">}</span><span class="p">,</span>
+    <span class="p">{</span> <span class="k">"type"</span>: <span class="s">"shake"</span><span class="p">,</span> <span class="k">"at"</span>: <span class="n">0.03</span><span class="p">,</span> <span class="k">"amplitude"</span>: <span class="n">6</span><span class="p">,</span> <span class="k">"duration"</span>: <span class="n">0.2</span> <span class="p">}</span>
+  <span class="p">]</span><span class="p">,</span>
+  <span class="k">"layers"</span>: <span class="p">[</span>
+    <span class="p">{</span> <span class="k">"id"</span>: <span class="s">"flare"</span><span class="p">,</span> <span class="k">"type"</span>: <span class="s">"sprite"</span><span class="p">,</span> <span class="k">"role"</span>: <span class="s">"core"</span><span class="p">,</span> <span class="k">"life"</span>: <span class="n">0.2</span><span class="p">,</span>
+      <span class="k">"size"</span>: <span class="p">{</span> <span class="k">"curve"</span>: <span class="p">[</span><span class="p">[</span><span class="n">0</span><span class="p">,</span> <span class="n">80</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="n">0.2</span><span class="p">,</span> <span class="n">240</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="n">1</span><span class="p">,</span> <span class="n">150</span><span class="p">]</span><span class="p">]</span><span class="p">,</span> <span class="k">"ease"</span>: <span class="s">"out"</span> <span class="p">}</span><span class="p">,</span>
+      <span class="k">"opacity"</span>: <span class="p">{</span> <span class="k">"curve"</span>: <span class="p">[</span><span class="p">[</span><span class="n">0</span><span class="p">,</span> <span class="n">1</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="n">0.3</span><span class="p">,</span> <span class="n">1</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="n">0.7</span><span class="p">,</span> <span class="n">0</span><span class="p">]</span><span class="p">]</span> <span class="p">}</span><span class="p">,</span>
+      <span class="k">"material"</span>: <span class="p">{</span>
+        <span class="k">"nodes"</span>: <span class="p">[</span>
+          <span class="p">{</span> <span class="k">"id"</span>: <span class="s">"star"</span><span class="p">,</span> <span class="k">"op"</span>: <span class="s">"shape"</span><span class="p">,</span> <span class="k">"shape"</span>: <span class="s">"star"</span><span class="p">,</span> <span class="k">"points"</span>: <span class="n">4</span><span class="p">,</span> <span class="k">"radius"</span>: <span class="n">0.9</span><span class="p">,</span> <span class="k">"thickness"</span>: <span class="n">0.12</span> <span class="p">}</span><span class="p">,</span>
+          <span class="p">{</span> <span class="k">"id"</span>: <span class="s">"halo"</span><span class="p">,</span> <span class="k">"op"</span>: <span class="s">"shape"</span><span class="p">,</span> <span class="k">"shape"</span>: <span class="s">"glow"</span><span class="p">,</span> <span class="k">"radius"</span>: <span class="n">0.8</span><span class="p">,</span> <span class="k">"thickness"</span>: <span class="n">0.5</span> <span class="p">}</span><span class="p">,</span>
+          <span class="p">{</span> <span class="k">"id"</span>: <span class="s">"dim"</span><span class="p">,</span> <span class="k">"op"</span>: <span class="s">"math"</span><span class="p">,</span> <span class="k">"fn"</span>: <span class="s">"multiply"</span><span class="p">,</span> <span class="k">"a"</span>: <span class="s">"halo"</span><span class="p">,</span> <span class="k">"b"</span>: <span class="n">0.6</span> <span class="p">}</span><span class="p">,</span>
+          <span class="p">{</span> <span class="k">"id"</span>: <span class="s">"body"</span><span class="p">,</span> <span class="k">"op"</span>: <span class="s">"math"</span><span class="p">,</span> <span class="k">"fn"</span>: <span class="s">"max"</span><span class="p">,</span> <span class="k">"a"</span>: <span class="s">"star"</span><span class="p">,</span> <span class="k">"b"</span>: <span class="s">"dim"</span> <span class="p">}</span><span class="p">,</span>
+          <span class="p">{</span> <span class="k">"id"</span>: <span class="s">"cool"</span><span class="p">,</span> <span class="k">"op"</span>: <span class="s">"remap"</span><span class="p">,</span> <span class="k">"in"</span>: <span class="s">"life"</span><span class="p">,</span> <span class="k">"from"</span>: <span class="p">[</span><span class="n">0</span><span class="p">,</span> <span class="n">1</span><span class="p">]</span><span class="p">,</span> <span class="k">"to"</span>: <span class="p">[</span><span class="n">1</span><span class="p">,</span> <span class="n">0.4</span><span class="p">]</span> <span class="p">}</span><span class="p">,</span>
+          <span class="p">{</span> <span class="k">"id"</span>: <span class="s">"hot"</span><span class="p">,</span> <span class="k">"op"</span>: <span class="s">"math"</span><span class="p">,</span> <span class="k">"fn"</span>: <span class="s">"multiply"</span><span class="p">,</span> <span class="k">"a"</span>: <span class="s">"body"</span><span class="p">,</span> <span class="k">"b"</span>: <span class="s">"cool"</span> <span class="p">}</span><span class="p">,</span>
+          <span class="p">{</span> <span class="k">"id"</span>: <span class="s">"ramp"</span><span class="p">,</span> <span class="k">"op"</span>: <span class="s">"gradient_map"</span><span class="p">,</span> <span class="k">"in"</span>: <span class="s">"hot"</span><span class="p">,</span>
+            <span class="k">"gradient"</span>: <span class="p">[</span><span class="p">[</span><span class="n">0</span><span class="p">,</span> <span class="s">"$secondary"</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="n">0.5</span><span class="p">,</span> <span class="s">"$primary"</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="n">1</span><span class="p">,</span> <span class="s">"$core"</span><span class="p">]</span><span class="p">]</span> <span class="p">}</span>
+        <span class="p">]</span><span class="p">,</span>
+        <span class="k">"color"</span>: <span class="s">"ramp"</span><span class="p">,</span>
+        <span class="k">"alpha"</span>: <span class="s">"body"</span><span class="p">,</span>
+        <span class="k">"emission"</span>: <span class="p">{</span> <span class="k">"curve"</span>: <span class="p">[</span><span class="p">[</span><span class="n">0</span><span class="p">,</span> <span class="n">4</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="n">1</span><span class="p">,</span> <span class="n">1.2</span><span class="p">]</span><span class="p">]</span> <span class="p">}</span>
+      <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+    <span class="p">{</span> <span class="k">"id"</span>: <span class="s">"sparks"</span><span class="p">,</span> <span class="k">"type"</span>: <span class="s">"burst"</span><span class="p">,</span> <span class="k">"role"</span>: <span class="s">"sparks"</span><span class="p">,</span> <span class="k">"start"</span>: <span class="n">0.03</span><span class="p">,</span> <span class="k">"count"</span>: <span class="n">24</span><span class="p">,</span>
+      <span class="k">"speed"</span>: <span class="p">[</span><span class="n">600</span><span class="p">,</span> <span class="n">1300</span><span class="p">]</span><span class="p">,</span> <span class="k">"drag"</span>: <span class="n">7</span><span class="p">,</span> <span class="k">"gravity"</span>: <span class="n">500</span><span class="p">,</span>
+      <span class="k">"lifetime"</span>: <span class="p">[</span><span class="n">0.15</span><span class="p">,</span> <span class="n">0.32</span><span class="p">]</span><span class="p">,</span> <span class="k">"size"</span>: <span class="p">[</span><span class="n">6</span><span class="p">,</span> <span class="n">11</span><span class="p">]</span><span class="p">,</span> <span class="k">"stretch"</span>: <span class="n">0.05</span><span class="p">,</span> <span class="k">"shape"</span>: <span class="s">"spark"</span><span class="p">,</span>
+      <span class="k">"color"</span>: <span class="p">[</span><span class="p">[</span><span class="n">0</span><span class="p">,</span> <span class="s">"$core"</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="n">0.4</span><span class="p">,</span> <span class="s">"$primary"</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="n">1</span><span class="p">,</span> <span class="s">"$secondary"</span><span class="p">]</span><span class="p">]</span><span class="p">,</span> <span class="k">"emission"</span>: <span class="n">3</span> <span class="p">}</span>
+  <span class="p">]</span>
+<span class="p">}</span></code></pre>
+      </div>
+      <div class="aside">
+        <div class="spawn">
+          <p class="label pix">Play it in your game</p>
+          <div class="line stack px"><code id="spawn">ManekiVfx.spawn(<wbr>"res://vfx/hit_spark.vfx.json",<wbr> self,<wbr> position)</code><button type="button" class="copy px" data-copy="spawn" data-what="the spawn line" aria-label="Copy the spawn line"><svg viewBox="0 0 16 16" class="go" aria-hidden="true"><path d="M5 5h9v9H5zM2 11V2h9"/></svg><svg viewBox="0 0 16 16" class="ok" aria-hidden="true"><path d="M2 8.5l4 4L14 4"/></svg><span data-label>Copy</span></button></div>
+          <p class="b">It plays once, frees itself, and emits <code>hit_stop</code>, <code>shake</code> and <code>cue</code> for your game.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="outro px" aria-labelledby="end-h">
+    <div class="end px">
+      <span class="cat" aria-hidden="true"></span>
+      <div>
+        <h2 id="end-h">Free and open source.</h2>
+        <p>MIT licensed. Use it in any game, change it, ship it.</p>
+        <a class="btn big px light-on-ink" href="https://github.com/francosae/maneki-vfx"><svg class="star" viewBox="0 0 11 10" aria-hidden="true"><path d="M5 0h1v1H5zM4 1h3v2H4zM0 3h11v1H0zM1 4h9v1H1zM2 5h7v2H2zM1 7h4v1H1zM6 7h4v1H6zM1 8h3v1H1zM7 8h3v1H7zM0 9h2v1H0zM9 9h2v1H9z"/></svg>Star on GitHub<span class="count pix px" data-stars hidden></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fin wrap">
+  <span>MIT &middot; &copy; 2026 Pluh Inc. &middot; <a class="maker" href="https://maneki.gg">From the makers of Maneki</a></span>
+  <nav aria-label="Footer">
+    <a href="https://github.com/francosae/maneki-vfx#readme">README</a>
+    <a href="https://github.com/francosae/maneki-vfx#docs">Docs</a>
+    <a href="https://github.com/francosae/maneki-vfx/blob/HEAD/INSTALL_PROMPT.md">Install guide</a>
+    <a href="https://github.com/francosae/maneki-vfx/blob/HEAD/LICENSE">License</a>
+    <a href="https://github.com/francosae/maneki-vfx">GitHub</a>
+  </nav>
+</footer>
+<dialog class="viewer" id="viewer" aria-labelledby="v-name">
+  <div class="v-in px">
+    <button type="button" class="v-close px" id="v-close" aria-label="Close"><svg viewBox="0 0 7 7" aria-hidden="true"><path d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM4 4h1v1H4zM5 5h1v1H5zM6 6h1v1H6zM6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM2 4h1v1H2zM1 5h1v1H1zM0 6h1v1H0z"/></svg></button>
+    <div class="v-media px">
+      <video id="v-video" muted playsinline loop preload="none"></video>
+      <button type="button" class="toggle px" data-toggle="v-video" aria-label="Play"><svg class="i-play" viewBox="0 0 8 9" aria-hidden="true"><path d="M0 0h2v1h2v1h2v1h2v3H6v1H4v1H2v1H0z"/></svg><svg class="i-pause" viewBox="0 0 8 9" aria-hidden="true"><path d="M1 0h2v9H1zM5 0h2v9H5z"/></svg></button>
+    </div>
+    <div class="v-side">
+      <p class="v-tag pix" id="v-tag"></p>
+      <h2 class="v-name" id="v-name"></h2>
+      <p class="v-note" id="v-note"></p>
+      <div class="v-ask" id="v-ask">
+        <p class="label pix">Ask your agent for this</p>
+        <p class="q" id="v-prompt"></p>
+        <button type="button" class="btn copy px" data-copy="v-prompt" data-what="the prompt"><svg viewBox="0 0 16 16" class="go" aria-hidden="true"><path d="M5 5h9v9H5zM2 11V2h9"/></svg><svg viewBox="0 0 16 16" class="ok" aria-hidden="true"><path d="M2 8.5l4 4L14 4"/></svg><span data-label>Copy the prompt</span></button>
+      </div>
+      <div class="v-style" id="v-style">
+        <p class="label pix">Restyle any effect</p>
+        <div class="line px"><code id="v-styleline"></code><button type="button" class="copy px" data-copy="v-styleline" data-what="the style line" aria-label="Copy the style line"><svg viewBox="0 0 16 16" class="go" aria-hidden="true"><path d="M5 5h9v9H5zM2 11V2h9"/></svg><svg viewBox="0 0 16 16" class="ok" aria-hidden="true"><path d="M2 8.5l4 4L14 4"/></svg><span data-label>Copy</span></button></div>
+        <p class="v-note">The meadow is dressed to match. The style line changes only the effect.</p>
+      </div>
+      <div class="v-nav">
+        <button type="button" class="v-step px" id="v-prev" aria-label="Previous card"><svg viewBox="0 0 8 7" aria-hidden="true"><path d="M3 0h1v1H3zM2 1h1v1H2zM1 2h1v1H1zM0 3h8v1H0zM1 4h1v1H1zM2 5h1v1H2zM3 6h1v1H3z"/></svg></button>
+        <span class="v-pos pix" id="v-pos"></span>
+        <button type="button" class="v-step px" id="v-next" aria-label="Next card"><svg viewBox="0 0 8 7" aria-hidden="true"><path d="M4 0h1v1H4zM5 1h1v1H5zM6 2h1v1H6zM0 3h8v1H0zM6 4h1v1H6zM5 5h1v1H5zM4 6h1v1H4z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<p class="sr" id="copy-status" role="status" aria-live="polite"></p>
+</body>
+</html>

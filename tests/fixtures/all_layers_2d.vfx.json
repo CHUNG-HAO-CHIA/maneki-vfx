@@ -1,0 +1,618 @@
+{
+ "format": "maneki-vfx/0",
+ "name": "all_layers_2d",
+ "space": "2d",
+ "duration": 0.8,
+ "preview": {
+  "extent": 380
+ },
+ "events": [
+  {
+   "type": "hit_stop",
+   "at": 0.1,
+   "duration": 0.05
+  },
+  {
+   "type": "shake",
+   "at": 0.1,
+   "amplitude": 20,
+   "duration": 0.3
+  },
+  {
+   "type": "cue",
+   "at": 0.1,
+   "name": "hit"
+  }
+ ],
+ "layers": [
+  {
+   "id": "shell",
+   "type": "mesh_shell",
+   "start": 0,
+   "life": 0.6,
+   "mesh": "arc_200",
+   "position": [
+    0,
+    0
+   ],
+   "scale": 150,
+   "material": {
+    "nodes": [
+     {
+      "id": "pol",
+      "op": "polar"
+     },
+     {
+      "id": "sc",
+      "op": "scroll",
+      "speed": [
+       0.5,
+       0.2
+      ]
+     },
+     {
+      "id": "uvt",
+      "op": "uv_transform",
+      "uv": "sc",
+      "scale": [
+       2,
+       2
+      ],
+      "rotate": {
+       "curve": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         90
+        ]
+       ]
+      }
+     },
+     {
+      "id": "n",
+      "op": "noise",
+      "uv": "uvt",
+      "scale": [
+       4,
+       4
+      ],
+      "speed": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "vor",
+      "op": "voronoi",
+      "uv": "pol",
+      "scale": [
+       6,
+       3
+      ]
+     },
+     {
+      "id": "dis",
+      "op": "distort",
+      "by": "n",
+      "amount": 0.2
+     },
+     {
+      "id": "sh",
+      "op": "shape",
+      "uv": "dis",
+      "shape": "star",
+      "radius": 0.8,
+      "thickness": 0.4
+     },
+     {
+      "id": "ray",
+      "op": "shape",
+      "shape": "rays",
+      "points": 24,
+      "thickness": 0.5
+     },
+     {
+      "id": "fr",
+      "op": "fresnel",
+      "power": 2
+     },
+     {
+      "id": "mk",
+      "op": "mask",
+      "axis": "radial",
+      "start": 0.0,
+      "end": {
+       "curve": [
+        [
+         0,
+         0.2
+        ],
+        [
+         1,
+         1.0
+        ]
+       ]
+      }
+     },
+     {
+      "id": "mul",
+      "op": "math",
+      "fn": "multiply",
+      "a": "sh",
+      "b": "mk"
+     },
+     {
+      "id": "add",
+      "op": "math",
+      "fn": "max",
+      "a": "mul",
+      "b": "ray"
+     },
+     {
+      "id": "rm",
+      "op": "remap",
+      "in": "vor",
+      "from": [
+       0.1,
+       0.7
+      ],
+      "to": [
+       0.2,
+       1.0
+      ],
+      "power": 2
+     },
+     {
+      "id": "ps",
+      "op": "posterize",
+      "in": "rm",
+      "steps": 4
+     },
+     {
+      "id": "mx",
+      "op": "mix",
+      "a": "add",
+      "b": "ps",
+      "t": "fr"
+     },
+     {
+      "id": "er",
+      "op": "erode",
+      "in": "mx",
+      "amount": {
+       "curve": [
+        [
+         0,
+         0.0
+        ],
+        [
+         1,
+         1.0
+        ]
+       ]
+      },
+      "softness": 0.2
+     },
+     {
+      "id": "gm",
+      "op": "gradient_map",
+      "in": "mx",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.5,
+        "$primary"
+       ],
+       [
+        1,
+        "$core"
+       ]
+      ]
+     },
+     {
+      "id": "cm",
+      "op": "mix",
+      "a": "gm",
+      "b": "$accent",
+      "t": 0.3
+     }
+    ],
+    "color": "cm",
+    "alpha": "er",
+    "emission": {
+     "curve": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "mesh_shell",
+   "start": 0.1,
+   "life": 0.5,
+   "mesh": {
+    "shape": "ring",
+    "inner": 0.2,
+    "outer": 1.0
+   },
+   "scale": {
+    "curve": [
+     [
+      0,
+      30.0
+     ],
+     [
+      1,
+      300
+     ]
+    ],
+    "ease": "out"
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "m",
+      "op": "mask",
+      "axis": "v",
+      "feather_start": 0.5,
+      "feather_end": 0.1
+     }
+    ],
+    "color": {
+     "curve": [
+      [
+       0,
+       "$core"
+      ],
+      [
+       1,
+       "$secondary"
+      ]
+     ]
+    },
+    "emission": 2,
+    "alpha": "m"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "spr",
+   "type": "sprite",
+   "start": 0,
+   "life": 0.4,
+   "size": {
+    "curve": [
+     [
+      0,
+      75.0
+     ],
+     [
+      1,
+      375.0
+     ]
+    ],
+    "ease": "expo_out"
+   },
+   "position": [
+    150,
+    -75.0
+   ],
+   "material": {
+    "nodes": [
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 1.0,
+      "thickness": 0.5
+     }
+    ],
+    "color": "$accent",
+    "emission": 3
+   }
+  },
+  {
+   "id": "dist",
+   "type": "distortion",
+   "start": 0.05,
+   "life": 0.5,
+   "size": {
+    "curve": [
+     [
+      0,
+      75.0
+     ],
+     [
+      1,
+      600
+     ]
+    ],
+    "ease": "out"
+   },
+   "amount": {
+    "curve": [
+     [
+      0,
+      0.06
+     ],
+     [
+      1,
+      0.0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "r",
+      "op": "shape",
+      "shape": "ring",
+      "radius": 0.75,
+      "thickness": 0.25,
+      "softness": 0.12
+     }
+    ]
+   }
+  },
+  {
+   "id": "sparks",
+   "type": "burst",
+   "start": 0.05,
+   "count": 60,
+   "speed": [
+    450,
+    1200
+   ],
+   "drag": 4,
+   "gravity": 900,
+   "lifetime": [
+    0.25,
+    0.6
+   ],
+   "size": [
+    6.0,
+    13.5
+   ],
+   "stretch": 0.03,
+   "shape": "spark",
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "smoke",
+   "type": "burst",
+   "start": 0.0,
+   "life": 0.6,
+   "rate": 30,
+   "speed": [
+    30.0,
+    120.0
+   ],
+   "lifetime": [
+    0.4,
+    0.7
+   ],
+   "size": [
+    45.0,
+    90.0
+   ],
+   "shape": "smoke",
+   "blend": "mix",
+   "color": [
+    [
+     0,
+     "#555555"
+    ],
+    [
+     1,
+     "#22222200"
+    ]
+   ],
+   "emission": 1,
+   "emit_shape": "sphere",
+   "emit_size": [
+    75.0,
+    0,
+    0
+   ],
+   "position": [
+    -150,
+    0
+   ]
+  },
+  {
+   "id": "dia",
+   "type": "burst",
+   "start": 0.1,
+   "count": 20,
+   "shape": "diamond",
+   "speed": [
+    150,
+    450
+   ],
+   "spin": [
+    -360,
+    360
+   ],
+   "size": [
+    12.0,
+    22.5
+   ],
+   "emit_shape": "ring",
+   "emit_size": [
+    120.0,
+    0,
+    0
+   ],
+   "radial": 1,
+   "turbulence": 30.0,
+   "flicker": 0.5
+  },
+  {
+   "id": "tr",
+   "type": "trail",
+   "start": 0.0,
+   "life": 0.5,
+   "length": 0.15,
+   "width": 45.0,
+   "path": {
+    "type": "arc",
+    "radius": 210.0,
+    "from": -120,
+    "to": 120,
+    "ease": "out"
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "m",
+      "op": "mask",
+      "axis": "v",
+      "feather_start": 0.5,
+      "feather_end": 0.5
+     }
+    ],
+    "color": "$core",
+    "emission": 4
+   }
+  },
+  {
+   "id": "tr2",
+   "type": "trail",
+   "start": 0.1,
+   "life": 0.6,
+   "length": 0.2,
+   "width": 22.5,
+   "path": {
+    "type": "points",
+    "points": [
+     [
+      0,
+      [
+       -225.0,
+       75.0
+      ]
+     ],
+     [
+      0.5,
+      [
+       0,
+       -180.0
+      ]
+     ],
+     [
+      1,
+      [
+       225.0,
+       30.0
+      ]
+     ]
+    ]
+   },
+   "material": {
+    "color": "$accent",
+    "emission": 3
+   }
+  },
+  {
+   "id": "fl_invert",
+   "type": "screen_flash",
+   "start": 0.1,
+   "life": 0.034,
+   "mode": "invert"
+  },
+  {
+   "id": "fl_impact",
+   "type": "screen_flash",
+   "start": 0.134,
+   "life": 0.034,
+   "mode": "impact",
+   "lines": 0.8
+  },
+  {
+   "id": "fl_chroma",
+   "type": "screen_flash",
+   "start": 0.17,
+   "life": 0.1,
+   "mode": "chroma",
+   "amount": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "offset": 0.05
+  },
+  {
+   "id": "fl_flash",
+   "type": "screen_flash",
+   "start": 0.3,
+   "life": 0.05,
+   "mode": "flash",
+   "amount": {
+    "curve": [
+     [
+      0,
+      0.6
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fl_dim",
+   "type": "screen_flash",
+   "start": 0.4,
+   "life": 0.2,
+   "mode": "dim",
+   "amount": {
+    "curve": [
+     [
+      0,
+      0.5
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  }
+ ]
+}

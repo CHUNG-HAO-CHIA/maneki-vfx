@@ -1,0 +1,62 @@
+{
+ "comment": "Lint fixture for runtime/lint.gd: the validator prints exactly one WARNING for this spec, and it starts with the text that follows \"expect lint\" at the end (\"none\": no WARNING). expect lint: Impact: layers[2] (\"frame\"), an impact screen_flash from 0.08 to 0.14 s, is on when events[0]'s hit_stop holds the effect",
+ "space": "3d",
+ "duration": 0.5,
+ "events": [
+  {
+   "type": "hit_stop",
+   "at": 0.1,
+   "duration": 0.08
+  },
+  {
+   "type": "shake",
+   "at": 0.1
+  }
+ ],
+ "layers": [
+  {
+   "type": "sprite",
+   "id": "glow",
+   "start": 0,
+   "life": 0.3,
+   "size": 1,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow"
+     }
+    ],
+    "color": "$core",
+    "emission": 3
+   }
+  },
+  {
+   "type": "burst",
+   "id": "sparks",
+   "start": 0.05,
+   "count": 10,
+   "emission": 3
+  },
+  {
+   "type": "screen_flash",
+   "id": "frame",
+   "start": 0.08,
+   "life": 0.06,
+   "mode": "impact"
+  }
+ ]
+}

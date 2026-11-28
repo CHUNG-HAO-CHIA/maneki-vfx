@@ -1,0 +1,201 @@
+{
+  "format": "maneki-vfx/0",
+  "name": "beam_light_screen_decal_2d",
+  "comment": "The beam, light and screen layers (the ones that exist in 2D), the strip mesh and the flipbook node, in one 2D spec.",
+  "space": "2d",
+  "duration": 1.0,
+  "palette": {
+    "core": "#ffffff",
+    "primary": "#ffd27a",
+    "secondary": "#ff6a1f"
+  },
+  "assets": {
+    "fire": {
+      "path": "../../../addons/maneki_vfx/textures/flipbooks/fire_loop_8x8.png",
+      "tiles": "none"
+    }
+  },
+  "preview": {
+    "extent": 300.0
+  },
+  "layers": [
+    {
+      "id": "zap",
+      "type": "beam",
+      "shape": "jagged",
+      "from": [
+        -250.0,
+        -150.0
+      ],
+      "to": [
+        200.0,
+        120.0
+      ],
+      "width": 10.0,
+      "branches": 2.0,
+      "material": {
+        "nodes": [
+          {
+            "id": "core",
+            "op": "mask",
+            "axis": "v",
+            "feather_start": 0.5,
+            "feather_end": 0.5
+          }
+        ],
+        "color": "$primary",
+        "alpha": "core",
+        "emission": 3.0
+      }
+    },
+    {
+      "id": "rope",
+      "type": "beam",
+      "shape": "sag",
+      "from": [
+        -250.0,
+        100.0
+      ],
+      "to": [
+        250.0,
+        100.0
+      ],
+      "width": 6.0,
+      "material": {
+        "color": "$secondary"
+      }
+    },
+    {
+      "id": "lamp",
+      "type": "light",
+      "position": [
+        0.0,
+        0.0
+      ],
+      "range": 260.0,
+      "energy": 1.5,
+      "flicker": 0.3
+    },
+    {
+      "id": "flame",
+      "type": "sprite",
+      "size": 140.0,
+      "position": [
+        0.0,
+        -40.0
+      ],
+      "material": {
+        "nodes": [
+          {
+            "id": "fb",
+            "op": "flipbook",
+            "texture": "fire",
+            "fps": 20.0,
+            "channel": "luma"
+          },
+          {
+            "id": "ramp",
+            "op": "gradient_map",
+            "in": "fb",
+            "gradient": [
+              [
+                0.0,
+                "$secondary"
+              ],
+              [
+                0.7,
+                "$primary"
+              ],
+              [
+                1.0,
+                "$core"
+              ]
+            ]
+          }
+        ],
+        "color": "ramp",
+        "alpha": "fb",
+        "emission": 2.0
+      }
+    },
+    {
+      "id": "stream",
+      "type": "mesh_shell",
+      "mesh": {
+        "shape": "strip",
+        "width": 50.0,
+        "path": {
+          "type": "arc",
+          "radius": 220.0,
+          "from": 20.0,
+          "to": 160.0
+        }
+      },
+      "material": {
+        "nodes": [
+          {
+            "id": "flow",
+            "op": "noise",
+            "scale": [
+              8.0,
+              1.0
+            ],
+            "speed": [
+              -2.0,
+              0.0
+            ]
+          }
+        ],
+        "color": "$secondary",
+        "alpha": "flow"
+      }
+    },
+    {
+      "id": "lines",
+      "type": "screen",
+      "origin": "effect",
+      "square": true,
+      "start": 0.3,
+      "life": 0.4,
+      "material": {
+        "nodes": [
+          {
+            "id": "p",
+            "op": "polar"
+          },
+          {
+            "id": "rays",
+            "op": "noise",
+            "uv": "p",
+            "scale": [
+              48.0,
+              1.0
+            ],
+            "speed": [
+              0.0,
+              -2.0
+            ]
+          },
+          {
+            "id": "ring",
+            "op": "mask",
+            "axis": "radial",
+            "start": 0.5,
+            "end": 3.0,
+            "feather_start": 0.4
+          },
+          {
+            "id": "a",
+            "op": "math",
+            "fn": "multiply",
+            "a": "rays",
+            "b": "ring"
+          }
+        ],
+        "color": "$core",
+        "alpha": "a",
+        "emission": 1.0
+      }
+    }
+  ]
+}

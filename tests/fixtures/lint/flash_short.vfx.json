@@ -1,0 +1,52 @@
+{
+ "comment": "Lint fixture for runtime/lint.gd: the validator prints exactly one WARNING for this spec, and it starts with the text that follows \"expect lint\" at the end (\"none\": no WARNING). expect lint: Impact: layers[2] (\"blink\") is a screen_flash that lasts 0.01 s, under one frame at 60 fps",
+ "space": "3d",
+ "duration": 0.5,
+ "layers": [
+  {
+   "type": "sprite",
+   "id": "glow",
+   "start": 0,
+   "life": 0.3,
+   "size": 1,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow"
+     }
+    ],
+    "color": "$core",
+    "emission": 3
+   }
+  },
+  {
+   "type": "burst",
+   "id": "sparks",
+   "start": 0.05,
+   "count": 10,
+   "emission": 3
+  },
+  {
+   "type": "screen_flash",
+   "id": "blink",
+   "start": 0.2,
+   "life": 0.01,
+   "mode": "flash",
+   "amount": 0.5
+  }
+ ]
+}

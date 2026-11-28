@@ -1,0 +1,49 @@
+name: Bug report
+description: An effect that fails to validate, render or play, or a script that fails.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: maneki-vfx version
+      description: "`VERSION` in addons/maneki_vfx/maneki_vfx.gd, or the addon line of the skill's scripts/check.sh."
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: godot
+    attributes:
+      label: Godot version and renderer
+      placeholder: "4.7.2, Forward+"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "macOS 15.5"
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Coding agent and its version, if one was involved
+      placeholder: "Claude Code 2.1.80"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: The effect
+      description: The smallest .vfx.json that shows the problem.
+      render: json
+  - type: textarea
+    id: output
+    attributes:
+      label: The validator's output
+      description: The output of the skill's scripts/validate.sh on that file, or of the script that failed.
+      render: text

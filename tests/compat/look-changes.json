@@ -1,0 +1,4 @@
+{
+  "about": "Declared changes to what a frozen corpus file builds. Each entry names the corpus, the file (its key in that corpus's look.json), the release that changes it and why. tests/unit/compat_corpus.gd skips the look of a declared file; tools/release.sh asks the changelog of that release to name the effect.",
+  "changes": []
+}

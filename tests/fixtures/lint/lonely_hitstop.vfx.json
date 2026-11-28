@@ -1,0 +1,50 @@
+{
+ "comment": "Lint fixture for runtime/lint.gd: the validator prints exactly one WARNING for this spec, and it starts with the text that follows \"expect lint\" at the end (\"none\": no WARNING). expect lint: Impact: events[0] is a hit_stop at 0.1 s with no shake event",
+ "space": "3d",
+ "duration": 0.5,
+ "events": [
+  {
+   "type": "hit_stop",
+   "at": 0.1
+  }
+ ],
+ "layers": [
+  {
+   "type": "sprite",
+   "id": "glow",
+   "start": 0,
+   "life": 0.3,
+   "size": 1,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow"
+     }
+    ],
+    "color": "$core",
+    "emission": 3
+   }
+  },
+  {
+   "type": "burst",
+   "id": "sparks",
+   "start": 0.05,
+   "count": 10,
+   "emission": 3
+  }
+ ]
+}

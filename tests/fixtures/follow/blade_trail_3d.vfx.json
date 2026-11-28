@@ -1,0 +1,50 @@
+{
+  "format": "maneki-vfx/0",
+  "name": "blade_trail",
+  "comment": "A sword trail on swing_rig.glb's slash (made by make_rig.gd), baked to motions/swing_slash.motion.json. The blade's fast window is 0.333 to 0.483 s of the clip, fastest at 0.408 s; the effect starts the clip at 0.28 s.",
+  "space": "3d",
+  "duration": 0.42,
+  "palette": { "core": "#ffffff", "primary": "#8fd8ff", "secondary": "#2f6bff", "accent": "#e8f8ff", "dark": "#061433" },
+  "assets": { "slash": "motions/swing_slash.motion.json", "rig": "swing_rig.glb" },
+  "motion": { "asset": "slash", "offset": 0.28 },
+  "anchors": { "blade": ["blade_base", "blade_tip"] },
+  "preview": { "model": "rig", "extent": 1.5, "center": [0, 1.25, 0], "ground": 0 },
+  "layers": [
+    {
+      "id": "trail", "type": "trail", "life": 0.34, "length": 0.09, "segments": 32,
+      "path": { "type": "anchor", "anchor": "blade" },
+      "opacity": { "curve": [[0, 1], [0.55, 1], [1, 0]] },
+      "material": {
+        "nodes": [
+          { "id": "fade", "op": "mask", "axis": "u", "start": 0, "end": 1, "feather_start": 0.02, "feather_end": 0.9 },
+          { "id": "edge", "op": "remap", "in": "uv.y", "from": [0, 1], "to": [0.15, 1], "power": 2.2 },
+          { "id": "streaks", "op": "noise", "scale": [2, 9], "speed": [-4, 0], "octaves": 2 },
+          { "id": "grain", "op": "remap", "in": "streaks", "from": [0, 1], "to": [0.55, 1] },
+          { "id": "shape", "op": "math", "fn": "multiply", "a": "fade", "b": "edge" },
+          { "id": "body", "op": "math", "fn": "multiply", "a": "shape", "b": "grain" },
+          { "id": "cut", "op": "erode", "in": "body", "amount": { "curve": [[0, 0], [0.5, 0.05], [1, 0.7]], "ease": "in" }, "softness": 0.25 },
+          { "id": "ramp", "op": "gradient_map", "in": "cut", "gradient": [[0, "$secondary"], [0.55, "$primary"], [1, "$core"]] }
+        ],
+        "color": "ramp",
+        "alpha": "cut",
+        "emission": { "curve": [[0, 3.5], [1, 1.4]] }
+      }
+    },
+    {
+      "id": "glint", "type": "sprite", "start": 0.1, "life": 0.12, "follow": "blade_tip",
+      "size": { "curve": [[0, 0.15], [0.3, 0.55], [1, 0.2]], "ease": "out" },
+      "opacity": { "curve": [[0, 1], [0.5, 1], [1, 0]] },
+      "material": {
+        "nodes": [
+          { "id": "star", "op": "shape", "shape": "star", "points": 4, "radius": 0.9, "thickness": 0.1 },
+          { "id": "halo", "op": "shape", "shape": "glow", "radius": 0.7, "thickness": 0.5 },
+          { "id": "dim", "op": "math", "fn": "multiply", "a": "halo", "b": 0.5 },
+          { "id": "body", "op": "math", "fn": "max", "a": "star", "b": "dim" }
+        ],
+        "color": "$accent",
+        "alpha": "body",
+        "emission": { "curve": [[0, 4], [1, 1.5]] }
+      }
+    }
+  ]
+}

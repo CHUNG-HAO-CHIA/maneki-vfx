@@ -1,0 +1,17 @@
+config_version=5
+
+[application]
+
+config/name="maneki-vfx"
+config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.05, 0.05, 0.06, 1)
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=540
+
+[rendering]
+
+viewport/hdr_2d=true

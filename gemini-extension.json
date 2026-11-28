@@ -1,0 +1,5 @@
+{
+  "name": "maneki-vfx",
+  "version": "0.2.0",
+  "description": "Game VFX for Godot 4, written as JSON that compiles to GLSL. Describe an effect and your coding agent builds it. Adds /vfx-new and /vfx-restyle."
+}

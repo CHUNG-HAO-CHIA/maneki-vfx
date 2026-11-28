@@ -1,0 +1,44 @@
+{
+ "comment": "Lint fixture for runtime/lint.gd: the validator prints exactly one WARNING for this spec, and it starts with the text that follows \"expect lint\" at the end (\"none\": no WARNING). The glow runs the whole 2 s loop and its opacity climbs from 0.3 to 1, so it drops back to 0.3 at every wrap. expect lint: Loops: layers[0] (\"glow\").opacity is 0.3 when the loop starts and 1 when it ends",
+ "space": "3d",
+ "duration": 2,
+ "loop": true,
+ "layers": [
+  {
+   "type": "sprite",
+   "id": "glow",
+   "size": 1,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow"
+     }
+    ],
+    "color": "$core",
+    "alpha": "g",
+    "emission": 3
+   }
+  },
+  {
+   "type": "burst",
+   "id": "motes",
+   "rate": 20,
+   "prewarm": true,
+   "emission": 3
+  }
+ ]
+}

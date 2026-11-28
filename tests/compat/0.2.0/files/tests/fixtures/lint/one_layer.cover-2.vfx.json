@@ -1,0 +1,37 @@
+{
+  "comment": "Lint fixture for runtime/lint.gd: the validator prints exactly one WARNING for this spec, and it starts with the text that follows \"expect lint\" at the end (\"none\": no WARNING). expect lint: Layering: the effect has one layer",
+  "space": "3d",
+  "duration": 0.5,
+  "layers": [
+    {
+      "type": "sprite",
+      "id": "glow",
+      "start": 0.0,
+      "life": 0.3,
+      "size": 1.0,
+      "opacity": {
+        "curve": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ]
+      },
+      "material": {
+        "nodes": [
+          {
+            "id": "g",
+            "op": "shape",
+            "shape": "crescent"
+          }
+        ],
+        "color": "$core",
+        "emission": 3.0
+      }
+    }
+  ]
+}

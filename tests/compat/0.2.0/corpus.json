@@ -1,0 +1,980 @@
+{
+  "version": "0.2.0",
+  "format": "maneki-vfx/0",
+  "about": "The compatibility corpus of maneki-vfx 0.2.0. Never edit these files: every later release must load, validate and build all of them, directly or through migrate.sh. tools/compat_corpus.gd wrote them.",
+  "files": [
+    {
+      "path": "files/addons/maneki_vfx/examples/combat/explosion_2d.vfx.json",
+      "kind": "effect",
+      "sha256": "43b3a844a38a5c3cba8af52db0e6b9436c5d03f2bcf93592deacdca4bce1aa29"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/combat/explosion_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "8fe4bf807b6b752adcefea53ded187c6a4dff89d8e09935218b81cb1ae7c2f32"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/combat/ground_slam_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "1612dc6a8bd8abe7f5f7d5c9157d7ad1e39659df1c6853daa573ee8eb4cd5030"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/combat/magic_missile_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "83b6763e94a66b071ef1d2e9b0ffc881ab75389612ac15d53aa524bf5e4b09d8"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/combat/meteor_crater_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "ceeeb0e4ca05b652ef4469f8132c13ab114c0386781282ec06da5d8cd7ee8b4c"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/combat/muzzle_flash_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "9a8d668701962f82c098742b7fa6a1b95c6260b96843a9bc39950b6269f14fc5"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/combat/shockwave_2d.vfx.json",
+      "kind": "effect",
+      "sha256": "95ca320b534be7bc21535d34045d17184df3300986e4036608f5b73e4a8c72bf"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/embers_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "4629e17050db2357da73746d82db3069922b89aff5f8f1819dfcd8e672701dd4"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/energy/chain_lightning_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "015ce003b8221337eb9b2aa1fa213e7882549a98601e588e3cbfb5c321c70165"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/energy/charged_beam_3d.cover-1.vfx.json",
+      "kind": "effect",
+      "sha256": "222a5ce402b04ee413f74053c95a0533f5b8c1cc1357ddb7d7dc996bac530711",
+      "made": "cover"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/energy/charged_beam_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "d41bad96ff198ec42663189bba8f0b7cb0395d4dfdf60a7b6d125bba8a7253f3"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/energy/held_beam_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "c40d560b31fdffad99c5b915279aa24e309c1896faa13d4b63c11ec41739c0dd"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/energy/laser_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "81c8278c635b5d0256eab291bb45630de16b79dfed76a053114991e94710f8bd"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/energy/lightning_strike_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "e81e816e5609b8d81eb883268dc1c4bce5963e4361c42598a0f6a745896548d0"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/energy/portal_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "bfc689df598657084fd6a22f54c2d8bb69ba8a1ab94c0791987c3f96f9ce6848"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/energy/shield_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "ad676da5967d6f3c86d6d34f6fa44243d1f91da49754a466b1c279efdcd7b2fc"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/energy/speed_lines_2d.vfx.json",
+      "kind": "effect",
+      "sha256": "c031c22726835e1010945777a72cb5659ed9e451e841419d6cb2ca30503699a5"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/environment/bubbles_2d.vfx.json",
+      "kind": "effect",
+      "sha256": "63b4770f52197c4da02f246d2a6a89bff7faf128571c0b9f6685b2e958ec9963"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/environment/campfire_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "a00436135f03400c2da400ebebaf3301277f78193eb3038fbea10ba8ddb77157"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/environment/dust_motes_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "64e0b2dcc31d815a04e76c62acf1723852e17bc2c478ecf2b8051029b56a5361"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/environment/fog_bank_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "8e6ee0a43fc212f2a11aa3b95808bc6c96059149ae1b35b6f6c6c4f66174760a"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/environment/god_rays_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "0442a888861f58f694476b1273815aad91965245c83645e67f70276bf8279841"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/environment/leaves_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "28779ad63638843df3d9b89016313bb21ee8ebce26d4c0f07ecc6d64a448488e"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/environment/rain_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "48d8d2c6eb6c493f4e625dd45bd51ecacc32d694ccf947aa5f0acdb126a580e3"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/environment/rain_sheet_2d.vfx.json",
+      "kind": "effect",
+      "sha256": "483a7a84fe748139624e0af4ed57759f4cec6b1b1b29c97c45d72bda5c2116ba"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/environment/snow_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "4e9cb9e584050698b7e377edde54b6c31a31136e0a6b0ab57d13fd8f5d4af30d"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/environment/torch_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "4fad14ecf4108257958a26ac91ef75f6115531030da578dca6c26f8cb626c64d"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/environment/waterfall_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "6842802cf4f3310e446a9fc6101f3042b2f8fd02cedf0596d270b9217fe6bd56"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/feedback/charge_up_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "6d2fd75d593bfc163ea45e113bcf2a04c4c7c786de9ca093bed8b705e4d4b9e4"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/feedback/coin_burst_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "dce33c696a82cd1b39f2bab93a40f887722c9ff6e1569bf81f67e47aa14a81ef"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/feedback/heal_aura_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "f99c9e5fe2b09eeba186deb3d558a7fa40f45bfd2adc13496e0472668d99997e"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/hit_spark_2d.vfx.json",
+      "kind": "effect",
+      "sha256": "4e2724ba399f2001eadf5102adbf1570b9cfc089fd21b297793c7300586bfc94"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/impact_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "9beb54fd7bc336deae209025fca5e512edb2328826ac7a5d3f68631ca1e00a85"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/magic/buff_spirals_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "413939e7530294b0fc513d53e12f850f7a645286030da04d534f02edf458cf92"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/magic/dissolve_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "d2ef20774d919e935be0eb302806a953f804d9c7fe5913f1c1889667f4b6a874"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/magic/electric_crackle_2d.vfx.json",
+      "kind": "effect",
+      "sha256": "7d4563d67b123b184ea9c7e762c897f5e3a849a5ab7574637203e8e81ec11a2e"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/magic/ice_burst_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "961ab29c272e236ff4fc2fb11a17751af4fab807015e60a5cf7f0d4e7da24d11"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/magic/level_up_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "5a2c781c9600223541de9c26ed82765ef4d007f08e5dd6ba7c5a96c3b4d77fda"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/magic/summoning_circle_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "59107f6c2f0a90d96fadd8aa29235e3093a0f0eba9444ceb7297f5fc572edac6"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/magic_burst_2d.vfx.json",
+      "kind": "effect",
+      "sha256": "963946204f8b5724da4e2901979d2ae5ba1b4e5a923be7af7e3c15fe53b1ca6c"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/nature/fireflies_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "1ef06a1b20a9c11d0ae842fb588d42ea7682ef5ac943a99c2fa40dfdce2f772d"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/nature/footstep_dust_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "e8c0ca5a052a98ac738868a4af602554485440db7b537a2ba329a9044cf65074"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/nature/heat_haze_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "abfdcd329f179aee712d838f3700d8954196510aa902092f2da6c0d469f7c720"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/nature/petals_2d.vfx.json",
+      "kind": "effect",
+      "sha256": "d98a459ffcac93c26e57ef91ea1fa6b9fa5027c70590db81075c26f7fa7fd676"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/nature/sandstorm_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "104057261c25c3081ac7b48bee407c43f8f6e786f18796a6dd699c8e931d13aa"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/nature/snow_2d.vfx.json",
+      "kind": "effect",
+      "sha256": "ffb03267655f329f43eb740a6279804fa551092cf1783969d565e96e8f374f53"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/nature/water_splash_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "fe5c0cf3aef8b4e8dea9275000cfa0d8820f3cd0b93508dd2f3b48612f297cfd"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/screen/low_health_pulse_2d.vfx.json",
+      "kind": "effect",
+      "sha256": "8623b0a72bb2db424a87bce0489591ebdd1a8cd6d442ffb672c10f06c72ad243"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/slash_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "b5f989b3903af6b8b1e85f5ce4ee50347570e8a8c1cf61bdd9113fe100c59be4"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/slash_smear_2d.vfx.json",
+      "kind": "effect",
+      "sha256": "2fd0df8b8e13b95c85191e0d11ec0596db8cef8110afab3be4e0a4eb12be167f"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/styles/flipbook_drawn/impact.vfx.json",
+      "kind": "effect",
+      "sha256": "f7ba7b4999f58b5eff6518370f776d10a00ca49e781c46ac782c59d5f59911a9"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/styles/flipbook_drawn/slash.vfx.json",
+      "kind": "effect",
+      "sha256": "96c6835a7374834bab9534961fc13d544912165ea6504e352f85f25de11bc96f"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/styles/hologram/impact.vfx.json",
+      "kind": "effect",
+      "sha256": "7443f9a0489be3304a58fa1870031696ca94c7cf042f9f47de56998d6a8f8f86"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/styles/hologram/slash.vfx.json",
+      "kind": "effect",
+      "sha256": "5f365d6904560663a929e2af9bf00bc1e5b49c0e7dae69efa1177517142f6abd"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/styles/ink/impact.vfx.json",
+      "kind": "effect",
+      "sha256": "133257c12f03a93ac3f93b1e29f526ee4c96ba90d1bb1078fcf3afad8ce645cf"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/styles/ink/slash.vfx.json",
+      "kind": "effect",
+      "sha256": "0b2744d9bed5531aa78fcd7d935b7c1765309cbf985335c75535a4b3a346a00b"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/styles/painterly/impact.vfx.json",
+      "kind": "effect",
+      "sha256": "2c4eb0a564040d295be07ec02f9a4313e137daece85c4f827551a5ac008e28f4"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/styles/painterly/slash.vfx.json",
+      "kind": "effect",
+      "sha256": "065854a9a5cfa2c82b34bc1fccd3519085c302d7e3f45939bc3ad0a79d8bc19a"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/styles/pixel_art/impact.vfx.json",
+      "kind": "effect",
+      "sha256": "74fd6b132580310f632a3eb473d72611aa7e3222fb73858d3b30e8215455b1ab"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/styles/pixel_art/slash.vfx.json",
+      "kind": "effect",
+      "sha256": "1ab6f3be0cdcf0da25ac4d2f33bf1856349fd938215d69f617f22415f33c6d06"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/styles/retro_3d/impact.vfx.json",
+      "kind": "effect",
+      "sha256": "7d6cad98edc5b613333b074dc0a67ed7f218f42400618353a0995ccc61e37122"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/styles/retro_3d/slash.vfx.json",
+      "kind": "effect",
+      "sha256": "248bece428d1c4453d440cca4c97d6cbab90f8170279ebf07bafe29aeaaed7b6"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/styles/storybook/impact.vfx.json",
+      "kind": "effect",
+      "sha256": "db2c4c952bac848d285b1ca1be72df0486e2f240d642a23562052896f51daa65"
+    },
+    {
+      "path": "files/addons/maneki_vfx/examples/styles/storybook/slash.vfx.json",
+      "kind": "effect",
+      "sha256": "5071c4763376f3e1eacd660a61c67147c5eac2fe25f4876c3516a1683f3bed35"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/anime.json",
+      "kind": "style",
+      "sha256": "8b83a350b787f162802cf1868da40e2d77c5b4b184c3100aade406d0ab93a199"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/cyberpunk.cover-1.json",
+      "kind": "style",
+      "sha256": "4dcdc3bcbc2ed3291d80557dc3dc2da3e76fd9b9eacd3a22c165aa494c35d9d7",
+      "made": "cover"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/cyberpunk.cover-2.json",
+      "kind": "style",
+      "sha256": "af512d2bc5f587e3c7763d1b7be76a10a15b84960ac849f406ed6ef7674c0231",
+      "made": "cover"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/cyberpunk.cover-3.json",
+      "kind": "style",
+      "sha256": "bd6541d30d1adda782ff26b749e5bf1dcb9ed0c57aa20a6e8c26dff66ee828e9",
+      "made": "cover"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/cyberpunk.cover-4.json",
+      "kind": "style",
+      "sha256": "c99599c5d32d1d978a789c5ebb9a530712ce3466456484f978b0be27257520f3",
+      "made": "cover"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/cyberpunk.cover-5.json",
+      "kind": "style",
+      "sha256": "fb03345a7f4447e2c7dddb1afde102ffa8dd8face5efa644306e7ed5d7cf6b9c",
+      "made": "cover"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/cyberpunk.cover-6.json",
+      "kind": "style",
+      "sha256": "9e75c6ed52a1edaf3d66ae7b790b77dc8fbad66c630cf2a0fa488200707da8c2",
+      "made": "cover"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/cyberpunk.cover-7.json",
+      "kind": "style",
+      "sha256": "ee64882d9b1e9b6c939dba9695f3eeb84f861afb9dff709d3f57b1511e644fc8",
+      "made": "cover"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/cyberpunk.cover-8.json",
+      "kind": "style",
+      "sha256": "719be835ad1dc4efa7f1553b7c244cf1f848ef0b3aef2668181c8ec1d0b8af85",
+      "made": "cover"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/cyberpunk.cover-9.json",
+      "kind": "style",
+      "sha256": "373ed1432585226da1ada1b20b70ed94869e566ffdeff4a44d7d7dd6b2f680b2",
+      "made": "cover"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/cyberpunk.json",
+      "kind": "style",
+      "sha256": "195dc2dea00900760d1ee9c9b5e7a0432286cbe54b903157f8223a1d05ea3dc7"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/dark_fantasy.json",
+      "kind": "style",
+      "sha256": "42ede0f01ab29d47b969cca39b6bd8a64b975736e1c1eadc3389714fe340d719"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/flipbook_drawn.json",
+      "kind": "style",
+      "sha256": "08c851f2b32243ca7260f759eaa4acc4d43a818ae40f4b40cd187901d25a1cb9"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/hologram.json",
+      "kind": "style",
+      "sha256": "5973a8d24c968bf7045239af152bcb7b1329f9b37f4200cea092de45945a45f0"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/ink.json",
+      "kind": "style",
+      "sha256": "c3b2192138ebe150385caedac07c623d8f5a6cc8005b3bf697b5f786eb73249f"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/flipbook_drawn/puff.png",
+      "kind": "data",
+      "sha256": "9aa889817cfd350556a61263ef30a22d0ec36355490d23e0f0c2943fce1c70ca"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/flipbook_drawn/smoke.png",
+      "kind": "data",
+      "sha256": "7aa48f213822a98b9f2e8edbb8a6b43254f1bcffe950e411974ce0e1e57f60ac"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/flipbook_drawn/spark.png",
+      "kind": "data",
+      "sha256": "d2d5e5afc863b7e28b14a6709df085cc3b7a1c767f683ebbe72347eb9520fbdf"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/ink/smoke.png",
+      "kind": "data",
+      "sha256": "9c5a72b15d911e1c272458fd3a4b2ee632ad8db0508a2eecc27e688c376cd662"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/ink/spark.png",
+      "kind": "data",
+      "sha256": "0719546426a90d2bbc1a7b9ed36d2dffb53dba0a6b2f4643c97723305bb7de17"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/ink/streak.png",
+      "kind": "data",
+      "sha256": "825bf1c4baa900a793b9d490d26cb37bb433d3225da6d6ae5dcdb55f841f0c59"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/ink/stroke.png",
+      "kind": "data",
+      "sha256": "62435ecca3d143f7f427cb681e479c5878361259ff65411279a257c9873e7674"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/painterly/puff.png",
+      "kind": "data",
+      "sha256": "d0266303954d702f932de71d26d4d40f4835d594a3c126088e2b92cd5eb35069"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/painterly/smoke.png",
+      "kind": "data",
+      "sha256": "4118de1306d7b749ae5a9a0cb7f3e03fb1796c2a607a22c7cf8219bc70827362"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/painterly/spark.png",
+      "kind": "data",
+      "sha256": "40b8620702ba6e35a027beb175f9812541c9bff9945b4ebab93e9c411a058921"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/pixel_art/noise.png",
+      "kind": "data",
+      "sha256": "c5f98eb659ee803b074603d63eb72ff08ec528d5a323b3eadb02b80e82b5e77c"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/pixel_art/puff.png",
+      "kind": "data",
+      "sha256": "e1924315a1111887cabf34dff4d6854d79dcdec57a5699018eb3163bcb852741"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/pixel_art/smoke.png",
+      "kind": "data",
+      "sha256": "91685d119b1c8f93b4e25dc918b04f40a026e119c30bc1581729c0fde1087ee8"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/pixel_art/spark.png",
+      "kind": "data",
+      "sha256": "26252d51c62cc73fb53697af1be6f8985e71c3da3b0cb52d6bd03947ba1c5ca9"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/pixel_art/star.png",
+      "kind": "data",
+      "sha256": "5db445897c286f519cbc34f3b927d69b0e956cc31cb0cd56748c25467a593ae9"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/pixel_art/streak.png",
+      "kind": "data",
+      "sha256": "b72de9a4522ac3eadc3440bf9bf8f48912b1e3efe7bd44b69810268662046f3a"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/retro_3d/noise.png",
+      "kind": "data",
+      "sha256": "20cabb24a02dd3232b95911fe142654ecb7935cb31bbb6862e3e3ec2b80f75e8"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/retro_3d/smoke.png",
+      "kind": "data",
+      "sha256": "56a7b4cdcb5eebb544c40ff20d48bc63f25b8f6af5fc0d1319614ee61440c34c"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/retro_3d/spark.png",
+      "kind": "data",
+      "sha256": "e9e30602c696628723424e95764d2f042becb4fcf4c9a178bbf835e66c0a9fdb"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/retro_3d/streak.png",
+      "kind": "data",
+      "sha256": "890d8bdde40f6fdac3cafda2c95dc123026696002d354417cdce8c63f8c92564"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/storybook/puff.png",
+      "kind": "data",
+      "sha256": "05e67b85ac3f57e7c2513a6c55dfbc4263d1ca3a91f985c23c76c61aa508bd2b"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/storybook/smoke.png",
+      "kind": "data",
+      "sha256": "05e67b85ac3f57e7c2513a6c55dfbc4263d1ca3a91f985c23c76c61aa508bd2b"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/storybook/spark.png",
+      "kind": "data",
+      "sha256": "78c59f2b3ed520bd9d055d0041976796311b2fb5ba0714647986fad0096f0b13"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/kit/storybook/star.png",
+      "kind": "data",
+      "sha256": "a6bbde004d77378a1b0eac8231ddf54b4aedcb4e42e51f77cf736bfa5e255bbf"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/painterly.json",
+      "kind": "style",
+      "sha256": "ed2cad5594f04a43c164d99bcb65de166e56572bbc30cc0681edde940e75ab37"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/pixel_art.json",
+      "kind": "style",
+      "sha256": "ec5dd12e1ed5ce7a66c6de68d24400f77c66d4ef294f96a6b51facb38b3a7824"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/realistic.cover-1.json",
+      "kind": "style",
+      "sha256": "7fedd485dddbc904583612605b564055af987df48910d9ce7a8ea32998964a96",
+      "made": "cover"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/realistic.json",
+      "kind": "style",
+      "sha256": "a0197595b498b338305fb3efdc65f47b225f9692fde1230d63640b9ac55b61c5"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/retro_3d.cover-1.json",
+      "kind": "style",
+      "sha256": "9a7f58d8334912131fd5506a3012755458321a0eccce5f154dc80985d7693e77",
+      "made": "cover"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/retro_3d.json",
+      "kind": "style",
+      "sha256": "81d857c6b3b0951399a904bfd29628e981f4ab19104494caec31c483a5ed6947"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/storybook.cover-1.json",
+      "kind": "style",
+      "sha256": "bab3d37a7bd47371a46e3e198e11f8606b8f902e617b5997a0be44e185781f13",
+      "made": "cover"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/storybook.json",
+      "kind": "style",
+      "sha256": "505a36d2dca37fce01d5f096c19124f02555f21700c084251209fc81641c2326"
+    },
+    {
+      "path": "files/addons/maneki_vfx/styles/toon.json",
+      "kind": "style",
+      "sha256": "9c9671575188028a64344f34af1a43d77fd24deed1fd5ba2d391ec3a0caaa4d5"
+    },
+    {
+      "path": "files/addons/maneki_vfx/textures/flipbooks/fire_loop_8x8.png",
+      "kind": "data",
+      "sha256": "c3973cdeeba71082ca0973d0b608b9eafab2bab5b7d34276c55d8819ecc8b157"
+    },
+    {
+      "path": "files/addons/maneki_vfx/textures/flipbooks/smoke_puff_8x8.png",
+      "kind": "data",
+      "sha256": "a443778903fe74abd024fee38036dae3ba0e31150f16d7bd4c653f6a8c747227"
+    },
+    {
+      "path": "files/tests/fixtures/all_layers_2d.vfx.json",
+      "kind": "effect",
+      "sha256": "6a0464802b31dfdf7987a47bca7ceac9629a463fc68fcb60c1654c59317e7d0b"
+    },
+    {
+      "path": "files/tests/fixtures/all_layers_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "6399ce4c4301964c0038ff8f9477c86f8bdc210164afaaa0f2843e3e46af3bb5"
+    },
+    {
+      "path": "files/tests/fixtures/follow/blade_sparks_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "514535706003ff5b0fa322f9759f9c47e1c6ccd122ff7f4c2897e708246c404c"
+    },
+    {
+      "path": "files/tests/fixtures/follow/blade_trail_3d.cover-1.vfx.json",
+      "kind": "effect",
+      "sha256": "bac202c0dc67c29b00705e7f0fad4410ba6e1c69dc7c4fcf0090f41510fcba94",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/follow/blade_trail_3d.cover-2.vfx.json",
+      "kind": "effect",
+      "sha256": "9926626f797a4c7e478fa33e8bfa2f669f7bf8fe8672e9f95670ba4381cb802d",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/follow/blade_trail_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "a15e4227d46cc517e3be3f85a033b542155fab7a4fce776f26db565628b67c6f"
+    },
+    {
+      "path": "files/tests/fixtures/follow/body_aura_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "2b873d84700ce08acc398e8d8630b6ff2adbb754d637a22713ce252877545d66"
+    },
+    {
+      "path": "files/tests/fixtures/follow/motions/rogue_slice_diagonal.motion.json",
+      "kind": "data",
+      "sha256": "7e775eb60d0af2ff45a1098fb10fd12510b42655fc62ceb519f51bbac246b479"
+    },
+    {
+      "path": "files/tests/fixtures/follow/motions/swing_idle_body.motion.json",
+      "kind": "data",
+      "sha256": "7bc85fc5f3318721850e4f1ed8ab8367dc76f03ac99d5faf92a59d9658f1a719"
+    },
+    {
+      "path": "files/tests/fixtures/follow/motions/swing_slash.motion.json",
+      "kind": "data",
+      "sha256": "02ede2ecb3664ca2a50cef5a23b52948e3b7a62074be8db10b2dfd20f87c49a9"
+    },
+    {
+      "path": "files/tests/fixtures/follow/motions/swing_slash_hands.motion.json",
+      "kind": "data",
+      "sha256": "c0946dff6e5ac1ee0d8c90bf0183b75dddfcc4341245699a70d7e0cd1ea4bd92"
+    },
+    {
+      "path": "files/tests/fixtures/follow/rogue_knife_slash_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "11040d3eda9691c6b8a6f59f75c9ae1108b99d12211eeb9acc7867f7c01d7747"
+    },
+    {
+      "path": "files/tests/fixtures/follow/swing_rig.glb",
+      "kind": "data",
+      "sha256": "a1cba75db29db723a6fdf54bd74d458ebffb190c45f528fff3a616e1c38a115d"
+    },
+    {
+      "path": "files/tests/fixtures/follow/tether_beam_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "9de5926d105d537612b95cbce0931c4a52088b9a131943e4eae299654199a340"
+    },
+    {
+      "path": "files/tests/fixtures/layers/beam_light_screen_decal_2d.cover-1.vfx.json",
+      "kind": "effect",
+      "sha256": "83848af818f25f232b340c5285a5e61c4922739bcbf1c207e1cd623679841e73",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/layers/beam_light_screen_decal_2d.cover-2.vfx.json",
+      "kind": "effect",
+      "sha256": "f3f9646077bd8d845f882e01d40b2b511224753a690374a945852a60c9bf8664",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/layers/beam_light_screen_decal_2d.cover-3.vfx.json",
+      "kind": "effect",
+      "sha256": "8124cf310cfddc9042a7ac02e1dd64d577e9a025314d1ee0e59821c1accde1dc",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/layers/beam_light_screen_decal_2d.cover-4.vfx.json",
+      "kind": "effect",
+      "sha256": "6eaab7eccd9eef4a845e568eb6118b98596c7de71063ab0044d0fab9f4ef9d29",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/layers/beam_light_screen_decal_2d.cover-5.vfx.json",
+      "kind": "effect",
+      "sha256": "10f419841e90970a6a92f3f0955cbf6110314f59be17ea240ad6c3c0d22e3210",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/layers/beam_light_screen_decal_2d.vfx.json",
+      "kind": "effect",
+      "sha256": "c34bb6728d6e1076ac69627019422ec85739464295359ffbfd4b914011bb65d6"
+    },
+    {
+      "path": "files/tests/fixtures/layers/beam_light_screen_decal_3d.cover-1.vfx.json",
+      "kind": "effect",
+      "sha256": "7ee47dfff269a6b42095f79f3d06d0b6f9a9d354ac2be887ae97e4fd5bfc80a1",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/layers/beam_light_screen_decal_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "bc5835475db04d3e1e72812771836e9f4574e4fd05398ea4e9dfe74cff098799"
+    },
+    {
+      "path": "files/tests/fixtures/lint/all_hex.vfx.json",
+      "kind": "effect",
+      "sha256": "1399a5487a89aa46cbdb8340c022a493fe0614a9fd7fb733c7837ab67fa60cd4"
+    },
+    {
+      "path": "files/tests/fixtures/lint/alpha_color.vfx.json",
+      "kind": "effect",
+      "sha256": "af3ea689a690549c9e8a72a569f381de67e1c2e0f72091d7657a28eb21b07e81"
+    },
+    {
+      "path": "files/tests/fixtures/lint/clean.vfx.json",
+      "kind": "effect",
+      "sha256": "f769fc5e7c24d47e3fcea1c292f9eb019824457c13a426d0390b7d47b0db8153"
+    },
+    {
+      "path": "files/tests/fixtures/lint/constant.vfx.json",
+      "kind": "effect",
+      "sha256": "c0a95c424d8f568bc39a7dbbf15133fa9b6ada9aaf6647d16fb85555f5186cec"
+    },
+    {
+      "path": "files/tests/fixtures/lint/dim_only_hitstop.vfx.json",
+      "kind": "effect",
+      "sha256": "68a8e46d440a12bdb2c22944783c17ed7d68213d712af784853bb05f2c57cb2b"
+    },
+    {
+      "path": "files/tests/fixtures/lint/flash_in_hold.vfx.json",
+      "kind": "effect",
+      "sha256": "28110d001efc3e6709861895e3365ab775a66aea3575e7c05d093a3ff8fb6080"
+    },
+    {
+      "path": "files/tests/fixtures/lint/flash_no_hold.vfx.json",
+      "kind": "effect",
+      "sha256": "f53cf6b85b94f090bdc2d4df40834a72e2380db775149ced0a320ff6b0dfaf26"
+    },
+    {
+      "path": "files/tests/fixtures/lint/flash_short.vfx.json",
+      "kind": "effect",
+      "sha256": "ff4f1881fd2bd3c4dc6723e08e553d9ef2753397d69b7fbc00fa88576f5e1e62"
+    },
+    {
+      "path": "files/tests/fixtures/lint/lonely_hitstop.vfx.json",
+      "kind": "effect",
+      "sha256": "78e486a030ec9983770dc7913196ccd065704353f6f04a34fb5b2016b0498359"
+    },
+    {
+      "path": "files/tests/fixtures/lint/long.vfx.json",
+      "kind": "effect",
+      "sha256": "c31ec999afc3360ae8a6a73f4ab4775a25134d9e88bf936545ad5576a717f4de"
+    },
+    {
+      "path": "files/tests/fixtures/lint/long_particles.vfx.json",
+      "kind": "effect",
+      "sha256": "c3b2ade9cb75b6e145e383608b613fddee615158245461bb73c95aad33ad009e"
+    },
+    {
+      "path": "files/tests/fixtures/lint/loop_seam.vfx.json",
+      "kind": "effect",
+      "sha256": "fa7aea60487a741dfdbcb0e6910db586faf71223fed54221e56424a6bc3b9e25"
+    },
+    {
+      "path": "files/tests/fixtures/lint/no_anatomy.vfx.json",
+      "kind": "effect",
+      "sha256": "e9762b1fec0f8115f5a6e33a9e64f943f6cd01f3fd03160890f7eb53e8308332"
+    },
+    {
+      "path": "files/tests/fixtures/lint/no_glow.vfx.json",
+      "kind": "effect",
+      "sha256": "6b637fbe8e9af45964e7b8fd1c64a21813f6d6da5f70b51d4201f4df13b19579"
+    },
+    {
+      "path": "files/tests/fixtures/lint/one_layer.cover-1.vfx.json",
+      "kind": "effect",
+      "sha256": "66005a5f6e047ebcb24a3f2d7a16c4f0ed2a2c0b0a6fe543df9544af3137070e",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/lint/one_layer.cover-2.vfx.json",
+      "kind": "effect",
+      "sha256": "78c014903991a51bb3e46df92909cd722df1d2257a5e101e757706099f5ac5cd",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/lint/one_layer.vfx.json",
+      "kind": "effect",
+      "sha256": "62dc3066d0ac377a270c8eb687eab8e70fd8d34cd1266de5fa9e415a6400d741"
+    },
+    {
+      "path": "files/tests/fixtures/lint/paired.vfx.json",
+      "kind": "effect",
+      "sha256": "ff84feff348778a40c65410fc1c8efd3ad70cea2a00f119112102b7118ac0b1f"
+    },
+    {
+      "path": "files/tests/fixtures/over_bright/sky_glow_2d.vfx.json",
+      "kind": "effect",
+      "sha256": "68d14d82c5e12001eab02196d282e2a1fa17e6abbf6266f89aef689fbd9c95f8"
+    },
+    {
+      "path": "files/tests/fixtures/over_bright/sky_glow_3d.cover-1.vfx.json",
+      "kind": "effect",
+      "sha256": "6ac0539e1d1f6e599b4c4ff74310f3a75d2e83c17a7d78492857078d5d480b32",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/over_bright/sky_glow_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "0a62e3dd74982c07ad31f1fbb49545fa916ced97e62c13756c292b77bea2d3c3"
+    },
+    {
+      "path": "files/tests/fixtures/particles/flipbook_2d.vfx.json",
+      "kind": "effect",
+      "sha256": "c2809d0adc52cdfa9d3a1c915858c646a07179e724beee45a5df2b784be1d241"
+    },
+    {
+      "path": "files/tests/fixtures/particles/ground_children_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "fce8a2378ee0758f4fe9f59ec674928f9c9cba0830560cd2197fdc92ea85ff54"
+    },
+    {
+      "path": "files/tests/fixtures/particles/leave_behind_3d.cover-1.vfx.json",
+      "kind": "effect",
+      "sha256": "276b3dd3d8919b27a2716c16bedb38ddc22e2a05bef88a3620e1998b15eac5e9",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/particles/leave_behind_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "ae4612809d7b6f2fa26f44f0effcd787f7514a6e891210ae002c4ea98bbe9f5d"
+    },
+    {
+      "path": "files/tests/fixtures/particles/textures/flip_4x4.png",
+      "kind": "data",
+      "sha256": "72444c6329f4ef5e8904d4ed9315104192f9a27a2e5e23e5b40df8ee8fdd43c3"
+    },
+    {
+      "path": "files/tests/fixtures/reference/stepped_burst_2d.vfx.json",
+      "kind": "effect",
+      "sha256": "865fdb80c7c63ce4b66f0ee53d8c5ab27f93f8eaca8aac3ee728063f8ca28b84"
+    },
+    {
+      "path": "files/tests/fixtures/style_probe_2d.cover-1.vfx.json",
+      "kind": "effect",
+      "sha256": "76189b532f890bfc3bc1493ff48adee3a104ea982a94f25f6099f4ef87d620e5",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/style_probe_2d.vfx.json",
+      "kind": "effect",
+      "sha256": "2f1cf652689c4d3b15b4f2edac3296dfefc23efe66b43d407d0aef51fcb6e0a3"
+    },
+    {
+      "path": "files/tests/fixtures/style_probe_3d.cover-1.vfx.json",
+      "kind": "effect",
+      "sha256": "9935f53278fe5b48a714699987ffea4271176303785126dacb7ee6e5eb1a86dc",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/style_probe_3d.cover-2.vfx.json",
+      "kind": "effect",
+      "sha256": "4748952c53a4ae0d075de6620c53efae13e62e02d11c62c25794961cc7991373",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/style_probe_3d.cover-3.vfx.json",
+      "kind": "effect",
+      "sha256": "29a9859976686c785c9933648a0988409689ca9049ab7858b2d718f5555a7d29",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/style_probe_3d.vfx.json",
+      "kind": "effect",
+      "sha256": "b4454519544205f7ea2a3a91020cd32bab1d81b7b988dcb36c472438ad67648f"
+    },
+    {
+      "path": "files/tests/fixtures/user_project/vfx/assets.cover-1.json",
+      "kind": "manifest",
+      "sha256": "5785940a30989a50a99d5376b7b794d65cc6379e1c02538480c4e4747b7526ca",
+      "with": "files/tests/fixtures/user_project/vfx/swirl_burst.vfx.json",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/user_project/vfx/assets.cover-2.json",
+      "kind": "manifest",
+      "sha256": "0963d3499731c13451cd346b885412414622e5dd3bb4815631366f04259c8ed0",
+      "with": "files/tests/fixtures/user_project/vfx/swirl_burst.vfx.json",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/user_project/vfx/assets.json",
+      "kind": "manifest",
+      "sha256": "e9a72f0a85ebabbbfada1e3b64d743888bc08d45a22fe3c0531b3f64707e37f2",
+      "with": "files/tests/fixtures/user_project/vfx/swirl_burst.vfx.json"
+    },
+    {
+      "path": "files/tests/fixtures/user_project/vfx/shaders/swirl.gdshaderinc",
+      "kind": "data",
+      "sha256": "0dbd967f530cf6a6b5c3df151f001676bb43c2d88f1567bd3e9e5fa5ea5d89c8"
+    },
+    {
+      "path": "files/tests/fixtures/user_project/vfx/swirl_burst.cover-1.vfx.json",
+      "kind": "effect",
+      "sha256": "09e47519192fb45e1df70aea528a1c9c8a1e654eb6badff619d8d52ad4204af8",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/user_project/vfx/swirl_burst.cover-2.vfx.json",
+      "kind": "effect",
+      "sha256": "e32c83979a47d6ff3b8ca8d259b55de5c75d65929e280e2344dd81cc7bb650d8",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/user_project/vfx/swirl_burst.cover-3.vfx.json",
+      "kind": "effect",
+      "sha256": "e57ef63dd292a698e33c9a978274f1bb36a53b2a3a14d8b1f13d76d625454a59",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/user_project/vfx/swirl_burst.cover-4.vfx.json",
+      "kind": "effect",
+      "sha256": "19b771e10771111823205442763990b8ff1eb94124441b55007a482e61e30137",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/user_project/vfx/swirl_burst.cover-5.vfx.json",
+      "kind": "effect",
+      "sha256": "d2ad366b59ad89720f52f1416cb927efd9a6832448b3d01faa1b3dcda2b3282c",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/user_project/vfx/swirl_burst.vfx.json",
+      "kind": "effect",
+      "sha256": "f2372a901121a05d60145a61efeed9b4c98714a93ecdd195ea839417e4b5d84f"
+    },
+    {
+      "path": "files/tests/fixtures/user_project/vfx/textures/user_noise.png",
+      "kind": "data",
+      "sha256": "660d0f4c1b5db4c68f108ceeacc638d3de01718ba82a5fb75ba017fae44165a9"
+    },
+    {
+      "path": "files/tests/fixtures/user_project/vfx/textures/user_streak.png",
+      "kind": "data",
+      "sha256": "68de06c15ecce304315b9516736b10acd41b322551d3c47e0090105904d07c4b"
+    },
+    {
+      "path": "files/tests/fixtures/user_project/vfx/toon_slash.cover-1.vfx.json",
+      "kind": "effect",
+      "sha256": "11b9589e9ffa45543ddeb8035cdebdef8fd947efbc9851ed1eabd8c965bb83dc",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/user_project/vfx/toon_slash.cover-2.vfx.json",
+      "kind": "effect",
+      "sha256": "61c3a9e924801050b687846d7bb22141e0c73001d27171c8fa6f3b568a767f4c",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/user_project/vfx/toon_slash.cover-3.vfx.json",
+      "kind": "effect",
+      "sha256": "ea183a95d41f41b8be6f28f3e729e71107ab38202e5bbf45592397dc5e4b52f3",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/user_project/vfx/toon_slash.cover-4.vfx.json",
+      "kind": "effect",
+      "sha256": "5f9c833b559958896d59270318906955746bbb94d6599771d1b60f6e1e07cc96",
+      "made": "cover"
+    },
+    {
+      "path": "files/tests/fixtures/user_project/vfx/toon_slash.vfx.json",
+      "kind": "effect",
+      "sha256": "472e3da525fa3e20341390de722f1c9e6589d65611b6f0997ef5ca2266d9af2e"
+    }
+  ]
+}
