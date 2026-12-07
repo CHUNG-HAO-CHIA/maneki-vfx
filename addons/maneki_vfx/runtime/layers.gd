@@ -11,6 +11,11 @@ const PRIORITY_UNDER_SPAN := 32
 const PRIORITY_MAX := 127
 
 
+const _DECORATION_ROLES := {"sparks": true, "debris": true, "smoke": true, "ember": true, "embers": true, "ambient": true, "dust": true, "secondary": true}
+const _SN_ROLL := &"u_roll"
+const _SN_AMOUNT := &"u_amount"
+
+
 class Base extends RefCounted:
 	var def: Dictionary
 	var ctx
@@ -20,11 +25,44 @@ class Base extends RefCounted:
 	var order := 0
 	var span_length := 1.0
 	var _still := -1
+	var c_start := 0.0
+	var c_life := 0.0
+	var c_tail := 0.0
+	var c_has_own_style := false
+	var c_own_style: Dictionary = {}
+	var c_is_burst := false
+	var c_is_screen_flash := false
+	var c_covers_screen := false
+	var c_decoration := false
+	var _opacity_raw = 1
+	var _opacity_is_curve := false
+	var _opacity_const := 1.0
+	var _size_raw = 1
+	var _rot_raw = 0
+	var _rot_is_curve := false
+	var _rot_const := 0.0
+	var _alive_cached := -1
 
 	func setup(layer_def: Dictionary, player) -> void:
 		def = layer_def
 		ctx = player
 		is_3d = player.space == "3d"
+		c_start = float(def.get("start", 0.0))
+		c_life = float(def.get("life", 0.0))
+		c_has_own_style = def.has("_style")
+		c_own_style = def.get("_style", {}) if c_has_own_style else {}
+		var role := str(def.get("role", ""))
+		c_decoration = _DECORATION_ROLES.has(role)
+		_opacity_raw = def.get("opacity", 1)
+		_opacity_is_curve = Values.is_curve(_opacity_raw)
+		_opacity_const = 1.0 if _opacity_is_curve else Values.f(_opacity_raw, 0.0)
+		_size_raw = def.get("size", 1)
+		_rot_raw = def.get("rotation", 0)
+		_rot_is_curve = Values.is_curve(_rot_raw)
+		_rot_const = 0.0 if _rot_is_curve else deg_to_rad(Values.v3(_rot_raw, 0.0).z)
+
+	func _eval_opacity(u: float) -> float:
+		return Values.f(_opacity_raw, u) if _opacity_is_curve else _opacity_const
 
 	func build(_parent: Node) -> void:
 		pass
@@ -36,7 +74,11 @@ class Base extends RefCounted:
 		return false
 
 	func set_alive(alive: bool) -> void:
-		if node != null and node.get("visible") != alive:
+		var want := 1 if alive else 0
+		if _alive_cached == want:
+			return
+		_alive_cached = want
+		if node != null:
 			node.set("visible", alive)
 
 	func apply(_u: float, _time: float, _abs_time: float) -> void:
@@ -168,7 +210,7 @@ class MeshShell extends Base:
 
 	func apply(u: float, time: float, abs_time: float) -> void:
 		_place(u)
-		binding.update(u, _clock(time, abs_time), Values.f(def.get("opacity", 1), u))
+		binding.update(u, _clock(time, abs_time), _eval_opacity(u))
 
 
 class Sprite extends Base:
@@ -180,10 +222,11 @@ class Sprite extends Base:
 		_mesh_node(_made("mesh", func(): return Meshes.quad(Vector2.ONE, is_3d, is_3d and not billboard and def.get("plane", "xy") == "xz")), parent)
 
 	func apply(u: float, time: float, abs_time: float) -> void:
-		_place(u, Values.v2(def.get("size", 1), u), not billboard, 1)
+		if _still != 1:
+			_place(u, Values.v2(_size_raw, u), not billboard, 1)
 		if billboard:
-			binding.put("u_roll", deg_to_rad(Values.v3(def.get("rotation", 0), u).z))
-		binding.update(u, _clock(time, abs_time), Values.f(def.get("opacity", 1), u))
+			binding.put(_SN_ROLL, deg_to_rad(Values.v3(_rot_raw, u).z) if _rot_is_curve else _rot_const)
+		binding.update(u, _clock(time, abs_time), _eval_opacity(u))
 
 
 class Distortion extends Base:
@@ -197,11 +240,12 @@ class Distortion extends Base:
 			(node as Node2D).z_index = -1
 
 	func apply(u: float, time: float, abs_time: float) -> void:
-		_place(u, Values.v2(def.get("size", 2), u), not billboard, 2)
+		if _still != 1:
+			_place(u, Values.v2(def.get("size", 2), u), not billboard, 2)
 		if billboard:
-			binding.put("u_roll", deg_to_rad(Values.v3(def.get("rotation", 0), u).z))
-		binding.put("u_amount", Values.f(def.get("amount", 0.03), u))
-		binding.update(u, _clock(time, abs_time), Values.f(def.get("opacity", 1), u))
+			binding.put(_SN_ROLL, deg_to_rad(Values.v3(_rot_raw, u).z) if _rot_is_curve else _rot_const)
+		binding.put(_SN_AMOUNT, Values.f(def.get("amount", 0.03), u))
+		binding.update(u, _clock(time, abs_time), _eval_opacity(u))
 
 
 class Trail extends Base:

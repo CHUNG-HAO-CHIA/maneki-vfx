@@ -52,6 +52,49 @@ static func check(path: String, options: Dictionary = {}) -> Dictionary:
 	return {"ok": true, "errors": [], "warnings": entry.warnings.duplicate(), "godot_only": entry.godot_only.duplicate(), "spec": entry.spec}
 
 
+static func check_mobile_budget(path: String, options: Dictionary = {}, limits: Dictionary = {}) -> Dictionary:
+	var result := check(path, options)
+	if not result.ok:
+		return result
+	var spec: Dictionary = result.spec
+	var violations: Array = []
+	var max_layers := int(limits.get("max_layers", 8))
+	var max_particles := int(limits.get("max_particles", 250))
+	var allow_lights := bool(limits.get("allow_lights", false))
+	var forbidden := {"screen_flash": true, "screen": true, "distortion": true}
+	var enabled_layers := 0
+	var total_particles := 0
+	for raw_layer in spec.get("layers", []):
+		if not raw_layer.get("enabled", true):
+			continue
+		enabled_layers += 1
+		var ltype := str(raw_layer.get("type", ""))
+		if forbidden.has(ltype):
+			violations.append("forbidden mobile layer type '%s' (layer '%s')" % [ltype, str(raw_layer.get("id", ""))])
+		elif ltype == "light" and not allow_lights:
+			violations.append("unauthorized light layer '%s' (lights are managed by VfxPlayer)" % str(raw_layer.get("id", "")))
+		elif ltype == "burst":
+			var cnt := int(raw_layer.get("count", 0))
+			if cnt <= 0:
+				var rate := float(raw_layer.get("rate", 0.0))
+				var plife = raw_layer.get("lifetime", 0.5)
+				var max_pl := float(plife[1]) if (plife is Array and plife.size() >= 2) else float(plife)
+				cnt = int(ceil(rate * max_pl))
+			total_particles += cnt
+	if enabled_layers > max_layers:
+		violations.append("enabled layers %d exceeds budget %d" % [enabled_layers, max_layers])
+	if total_particles > max_particles:
+		violations.append("estimated particles %d exceeds budget %d" % [total_particles, max_particles])
+	return {
+		"ok": violations.is_empty(),
+		"errors": violations,
+		"warnings": result.warnings,
+		"layers": enabled_layers,
+		"particles": total_particles,
+		"spec": spec,
+	}
+
+
 static func load_effect(path: String, options: Dictionary = {}) -> Dictionary:
 	var found := _entry(path, options)
 	if not found.ok:

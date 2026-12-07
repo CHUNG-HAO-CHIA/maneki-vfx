@@ -133,5 +133,9 @@ func set_point(name: String, at = null, layer_at = _ONE_LAYER) -> void:
 	core.set_point(name, at)
 
 
+func set_quality_tier(tier: int) -> void:
+	core.set_quality_tier(tier)
+
+
 func bind_point(name: String, node: Node, offset = null) -> void:
 	core.bind_point(name, node, offset)

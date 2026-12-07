@@ -6,13 +6,20 @@ const Values := preload("values.gd")
 static var _shader_cache: Dictionary = {}
 static var _texture_cache: Dictionary = {}
 
+const _SN_TIME := &"u_time"
+const _SN_LIFE := &"u_life"
+const _SN_OPACITY := &"u_opacity"
+
 var material: ShaderMaterial
 var compiled: Dictionary
 var _uniforms: Dictionary = {}
 var _emission_scale := 1.0
 var _last: Dictionary = {}
-var _curves: Array = []
+var _curve_entries: Array = []
 var _constants_set := false
+var _last_time := -1.0e9
+var _last_life := -1.0e9
+var _last_opacity := -1.0e9
 
 
 func _init(parts: Dictionary) -> void:
@@ -80,7 +87,7 @@ func apply_style(style: Dictionary, to_srgb: bool = false) -> void:
 	_emission_scale = float(style.get("emission_scale", 1.0))
 
 
-func put(name: String, value) -> void:
+func put(name: StringName, value) -> void:
 	if _last.has(name) and _last[name] == value:
 		return
 	_last[name] = value
@@ -88,28 +95,37 @@ func put(name: String, value) -> void:
 
 
 func update(u: float, time: float, opacity: float = 1.0) -> void:
-	put("u_time", time)
-	put("u_life", u)
-	put("u_opacity", opacity)
+	if _last_time != time:
+		_last_time = time
+		material.set_shader_parameter(_SN_TIME, time)
+	if _last_life != u:
+		_last_life = u
+		material.set_shader_parameter(_SN_LIFE, u)
+	if _last_opacity != opacity:
+		_last_opacity = opacity
+		material.set_shader_parameter(_SN_OPACITY, opacity)
 	if not _constants_set:
 		_constants_set = true
 		for name in _uniforms:
-			if Values.is_curve(_uniforms[name].value):
-				_curves.append(name)
+			var entry: Dictionary = _uniforms[name]
+			var key_str := str(name)
+			var sn := StringName(key_str)
+			var tcode: int = 0 if str(entry.type) == "float" else (1 if str(entry.type) == "vec2" else 2)
+			var is_em: bool = key_str == "u_emission"
+			if Values.is_curve(entry.value):
+				_curve_entries.append([sn, tcode, entry.value, is_em])
 			else:
-				_uniform(name, u)
-	for name in _curves:
-		_uniform(name, u)
+				_apply_uniform(sn, tcode, entry.value, is_em, u)
+	for ce in _curve_entries:
+		_apply_uniform(ce[0], ce[1], ce[2], ce[3], u)
 
 
-func _uniform(name: String, u: float) -> void:
-	var entry: Dictionary = _uniforms[name]
-	match entry.type:
-		"float":
-			var x := Values.f(entry.value, u)
-			put(name, x * _emission_scale if name == "u_emission" else x)
-		"vec2":
-			put(name, Values.v2(entry.value, u))
-		"color":
-			var c := Values.col(entry.value, u)
-			put(name, Vector4(c.r, c.g, c.b, c.a))
+func _apply_uniform(sn: StringName, tcode: int, raw_val, is_emission: bool, u: float) -> void:
+	if tcode == 0:
+		var x := Values.f(raw_val, u)
+		put(sn, x * _emission_scale if is_emission else x)
+	elif tcode == 1:
+		put(sn, Values.v2(raw_val, u))
+	else:
+		var c := Values.col(raw_val, u)
+		put(sn, Vector4(c.r, c.g, c.b, c.a))

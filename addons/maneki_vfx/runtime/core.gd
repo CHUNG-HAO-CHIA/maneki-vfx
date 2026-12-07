@@ -47,6 +47,11 @@ var _late_queued := false
 var _point_gain := 1.0
 var _end := 1.0
 var _length := 1.0
+var _has_shake := false
+var _world_hidden := false
+var quality_tier := 2
+var update_hz := 0.0
+var _apply_accum := 0.0
 
 
 func setup(owner: Node, checked_spec: Dictionary, style_profile: Dictionary, shared_parts = null) -> void:
@@ -71,7 +76,10 @@ func setup(owner: Node, checked_spec: Dictionary, style_profile: Dictionary, sha
 	sustained = not sustain_plan.is_empty()
 	passes = Sustain.HELD
 	_events = []
+	_has_shake = false
 	for e in spec.get("events", []):
+		if e.get("type", "") == "shake":
+			_has_shake = true
 		var holds := 0.0
 		for other in spec.get("events", []):
 			if other["type"] == "hit_stop" and float(other["at"]) < float(e["at"]):
@@ -190,11 +198,16 @@ func build() -> void:
 			layer.sustain_mode = _burst_mode(def, spec_layers)
 		layer.setup(def, self)
 		layer.build(host)
+		layer.c_tail = layer.tail()
+		layer.c_is_burst = layer is Burst
+		layer.c_is_screen_flash = layer is ScreenFlash
+		layer.c_covers_screen = layer.covers_screen()
 		_role_passes(layer, def, base_style)
 		style = base_style
 		layers.append(layer)
 	cull_radius = reach()
 	_drawn = false
+	_world_hidden = false
 	apply(time)
 
 
@@ -226,6 +239,7 @@ func play(from: float = 0.0) -> void:
 	time = max(from, 0.0)
 	playing = true
 	_fresh = true
+	_apply_accum = 0.0
 	if built:
 		apply(time)
 
@@ -236,6 +250,18 @@ func stop() -> void:
 
 func seek(t: float) -> void:
 	time = max(t, 0.0)
+	_apply_accum = 0.0
+	if built:
+		apply(time)
+
+
+func set_quality_tier(tier: int) -> void:
+	var clamped := clampi(tier, 0, 2)
+	if quality_tier == clamped:
+		return
+	quality_tier = clamped
+	update_hz = 0.0 if clamped >= 2 else (30.0 if clamped == 1 else 20.0)
+	_apply_accum = 0.0
 	if built:
 		apply(time)
 
@@ -250,7 +276,8 @@ func process(delta: float) -> void:
 	var prev := time
 	time += delta * speed
 	var total := duration()
-	_fire(prev, time)
+	if not _events.is_empty() or sustained:
+		_fire(prev, time)
 	if anchors.has_node_sources():
 		anchors.record_nodes(anchor_clock_now())
 	if time >= total and not looping:
@@ -262,6 +289,12 @@ func process(delta: float) -> void:
 		if autofree:
 			host.queue_free()
 		return
+	if update_hz > 0.0:
+		_apply_accum += delta
+		var step := 1.0 / update_hz
+		if _apply_accum < step:
+			return
+		_apply_accum = fposmod(_apply_accum, step)
 	apply(time)
 
 
@@ -318,9 +351,17 @@ func apply(t: float) -> void:
 	_skip_world = _drawn and _culled()
 	_drawn = true
 	_stale = _skip_world
-	if _skip_world and not _late_queued and host != null and host.is_inside_tree():
-		_late_queued = true
-		_late_check.call_deferred()
+	if _skip_world:
+		if not _world_hidden:
+			_world_hidden = true
+			for layer in layers:
+				if not layer.c_covers_screen:
+					layer.set_alive(false)
+		if not _late_queued and host != null and host.is_inside_tree():
+			_late_queued = true
+			_late_check.call_deferred()
+	elif _world_hidden:
+		_world_hidden = false
 	if sustained:
 		_apply_sustained(t)
 		return
@@ -331,34 +372,43 @@ func apply(t: float) -> void:
 	var t_smooth := Spec.effect_time(spec, wrapped)
 	var t_eff := Style.step_time(t_smooth, style)
 	var abs_eff := Style.step_time(t, style) if looping else t_eff
-	anchors.begin(abs_eff, t if looping else t_smooth)
+	if anchors.has_node_sources():
+		anchors.begin(abs_eff, t if looping else t_smooth)
+	var hide_decor := quality_tier <= 0
 	for layer in layers:
-		if _skip_world and not layer.covers_screen():
+		if _skip_world and not layer.c_covers_screen:
 			continue
-		var def: Dictionary = layer.def
-		var start := float(def.get("start", 0.0))
-		var life := float(def.get("life", 0.0))
+		if hide_decor and layer.c_decoration:
+			layer.set_alive(false)
+			continue
+		var start: float = layer.c_start
+		var life: float = layer.c_life
+		var ltail: float = layer.c_tail
 		var since := t_smooth - start
-		var alive: bool = since >= 0.0 and since <= life + layer.tail() and t_smooth <= total + layer.tail()
-		var own: Dictionary = def.get("_style", style)
-		var t_layer: float = Style.step_time(t_smooth, own) if def.has("_style") else t_eff
-		var abs_layer: float = ((Style.step_time(t, own) if looping else t_layer) if def.has("_style") else abs_eff)
-		var local: float = since if layer is ScreenFlash else clampf(t_layer - start, 0.0, life + layer.tail())
-		if looping and layer is Burst and layer.continuous:
+		var alive: bool = since >= 0.0 and since <= life + ltail and t_smooth <= total + ltail
+		if looping and layer.c_is_burst and layer.continuous:
 			alive = true
-		if alive and layer.covers_screen() and not _shown():
+		if alive and layer.c_covers_screen and not _shown():
 			alive = false
 		layer.set_alive(alive)
 		if not alive:
 			continue
+		var own: Dictionary = layer.c_own_style if layer.c_has_own_style else style
+		var t_layer: float = Style.step_time(t_smooth, own) if layer.c_has_own_style else t_eff
+		var abs_layer: float = ((Style.step_time(t, own) if looping else t_layer) if layer.c_has_own_style else abs_eff)
+		var local: float = since if layer.c_is_screen_flash else clampf(t_layer - start, 0.0, life + ltail)
 		var u := 1.0 if life <= 0.0 else clampf(local / life, 0.0, 1.0)
-		if layer is Burst and life <= 0.0:
-			u = clampf(local / max(layer.tail(), 0.0001), 0.0, 1.0)
-		var base_style := style
-		style = own
-		layer.apply(Style.warp(u, own), local, abs_layer - start)
-		style = base_style
-	_shake(wrapped)
+		if layer.c_is_burst and life <= 0.0:
+			u = clampf(local / max(ltail, 0.0001), 0.0, 1.0)
+		if layer.c_has_own_style:
+			var base_style := style
+			style = own
+			layer.apply(Style.warp(u, own), local, abs_layer - start)
+			style = base_style
+		else:
+			layer.apply(Style.warp(u, style), local, abs_layer - start)
+	if _has_shake:
+		_shake(wrapped)
 
 
 func _apply_sustained(t: float) -> void:
